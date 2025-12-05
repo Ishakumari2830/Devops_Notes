@@ -1,0 +1,2240 @@
+1st lec:
+what is devOps ?
+why devOps ?
+
+what is devOps ?
+its a basically practice/culture that you are adopting in organization which will inc the ability of delivering the application.
+
+devOps is about improving delivery
+                automation
+                quality
+                Monitoring
+                Tesing
+final : it is s process of improving the application  delivery by ensuring there is proper automation ,quality are maintained ,continous monitoring and Tesing .
+at the end of the day , there should not be any manual processing.
+
+why devOps : 
+  without devops : in development ppl involved are :
+    system administator , Build and release Engineer , 
+    server administator --> these many ppl will be req to deliver one application from deliver laptop  to customer laptop .
+    system administator : create server (on vmware , openStack).
+    Server Admin : will create app server 
+    BRE : will deploy the application on the server
+     and all these are manual effort .
+      so inorder to deliver the application in a faster and automated way , devOps is introduced .
+
+
+lec -2 : 
+Improve SDLC with DevOps :
+   process used by software industries /set of standard taht are used by software industries to design ,develop , and testing and end goal is to deliver high quality product 
+eg : example.com ->building and developing e-commerce
+phase1 : planning 
+phase 2 : Defining
+phase 3 : Desining
+phase 4 : Building
+phase 5 : testing 
+phase 6 : Deployment 
+
+Basic 3 phase
+Building -> Developing (for developer)
+Testing ->  tester(done by QE)
+Deployment -> promote to production. -> customer
+
+Devops engineer jobs is to improve all the phases.
+i.e everything is automated.
+
+lec 4
+=======================
+Virtual Machine 
+====================
+so there is inefficienc when we are using multiple server with larger storage for small work .
+so Virtualization comes into picture,
+it is a process of creating mutliple server as a logical isolation (logical computer system) on a single physical system(server) with the use of Hypervisor.
+popular Hypervisor are : vmware , xen
+
+lec 5 
+=================
+AWs vs Azure :
+================
+
+  In AWS EC2 instance is called vm
+  In Azure vm is called vm 
+
+  AWS ec2 api(vm) is responsible for creating vm
+  first it will take request and check authenticity,validity and authorized and in response it will provide ec2 instance.
+
+  Script :
+  can be multiply types :
+   AWS CLI 
+   AWS API(Boto 3 (python))
+   AWS CFT(Cloud formation template)
+   Terraform- can give multiple provider
+   AWS CDk - provide more advance than Terraform
+
+  these things can directly talk to API to automate things .
+
+Nowadays most of the company going for hybrid cloud model : 
+
+
+lec  : 6
+HOw to connect to ec2 instance from windows laptop:
+
+download Mobaxterm(free > installer)
+
+lec -7 :
+
+Efficient ways to create vm in aws
+===================================
+//Using aws  Ui 
+============================
+instance - > instance id -> connect -> connect 
+touch isha
+ls
+-> isha
+
+this is not recommendable (not Efficient)
+other terminal which can be used :
+putty
+NoMachine
+Use MobaxTerm for instance.(there u can 10 save vm (free) ) - recommendable
+
+how to connect:
+pick public address(copy)
+in terminal write :
+ ssh -i /users/isha/download/isha.pem ubuntu@<public ip address>
+ will fail : as pem file doesnt allow u to keep it open 
+
+ chmod 600 /users/isha/download/isha.pem (this will change the mode to use publicly)
+
+ssh -i /users/isha/download/isha.pem ubuntu@<public ip address>
+
+How to do with aws cli
+=====================================
+install AWS CLI > windows > 64-bit >
+
+now use aws version to check aws cli version in terminal 
+
+> use which aws 
+/usr/local/bin/aws ( which will be binary)
+
+> first authenticate with aws : In aws console 
+profile > security credentials > create access key > secret access key and copy access key 
+
+In aws terminal :
+aws configure 
+aws access Key Id : <access key id>
+aws secret access key : <secret access key>
+aws region : us-east-1
+
+Now it will authenticate with aws
+
+to check it :
+lets take eg of s3 :
+aws s3 ls
+//it will show all the bicket available in the s3 of aws console
+
+//we can also create bucket using mb(make bucket)
+> aws s3 mb isha12345
+
+//thre is reference documentation for aws which can be preferred
+
+
+//Now how to do it cloud formation templates  :
+
+go to awslabs github profile -> aws - cloudformation-templates
+aws cloudformation create-stack --stack-name isha --template-body file://template.yaml --parameters ParameterKey=Name,ParameterValue=isha
+
+
+and in aws console :
+ search CFT > Create Stack > Use a sample template/templates is ready > choose file and then choose it from github
+ these things fall into IAC(Infrastructure as code).
+
+//Using script automation :
+
+
+lec : 8 
+===================
+
+Linux Operating system and basics of shell scripting
+=========================================
+
+OS act as a bridge between software and hardware , drives as a medium for communication between software and hardware.
+
+bydefault most of the windows os is available in server but in most of the company , linux is used to test and deploy the application..
+why ?
+1) free and opensource
+2) Secure(dont nee to install any antivirus)
+3) Distributions(ubuntu)
+4) faster and efficient
+
+Architecture of linux :
+---------------------------------------------
+|    System   | user    |                   |
+|    software | Process | Compilers         |
+|             |         |                   |
++-------------------------------------------+
+|          Applications / Utilities         | ← User Space
++-------------------------------------------+
+|          System Libraries (glibc etc.)    |
++-------------------------------------------+
+|          System Calls Interface (API)     | ← Interface
++-------------------------------------------+
+|          Kernel                           | ← Kernel Space
+|     ├─ Process Management                 |
+|     ├─ Memory Management                  |
+|     ├─ File System Management             |
+|     ├─ Device Drivers                     |
+|     ├─ Network Stack                      |
++-------------------------------------------+
+             OS  
+
+  kernerl is herat of os , mainly 4 primary aspects :
+  1) Process Management
+  2) Memory Management
+  3) Handling system Calls
+  4) Device Management
+
+  after kernel : system Libraries:
+    responsible for performing a task related to the os
+    eg : libcurl , libssl , libxml , libmysql , libsqlite etc.
+
+  
+
+  fundamental of shell scripting :
+  shell is way to talk to os.
+   popular shell commands 
+     ls -ltr : list all the file
+     pwd : print working directory
+     cd : change directory
+     mkdir : make directory
+     touch : create file 
+     vi : also create file 
+      diff , vi create and open , so cant create multiple folder
+   at once
+
+ Shebang :
+ requirement : bash ,ksh,sh are executable to exexuxte shell ,so we need to tell kernel , linux , which one is executing file. 
+  #!/bin/bash
+  #/bin/ksh
+   
+
+   there is concept of linkng(soft and hard)
+   so /sh -> get converted into bash (using soft linking)
+   but over couple of year it is converting into /Dash(in ubuntu)
+
+   so always careful and write /bash
+
+
+   #!/bin/bash
+   echo "hello world"
+
+   chmod : use for grant permissions to file or directory
+
+  which user (root) 
+  which group
+  what are yours 
+ 4-> read
+ 2-> write
+ 1-> execute
+ 7-> read , write , execute
+
+ eg : chmod 444 xyz.txt
+
+
+devops -> Infrastructure management , configuration maanagement , code(git)
+for all these use linux or shell scripting for working.
+
+to script should run automatically : cron job
+
+to find cpu : nproc 
+to find ram : free
+run top : tell everything about the system
+
+
+for printing disc space : df -h
+print the memory : free -m
+print the cpu : lscpu | grep "CPU(s):" | awk '{print $2}'    , nproc
+
+
+
+-x : debug mode
+before begining of shell script use cmd : set -x(it will print what needs to exceute and ans both)
+
+
+ps -ef : process status in full format ( how many procesing are working )
+ps -ef | grep "amazon" : how many amazon process are working
+ps -ef | grep "amazon" | wc -l : how many amazon process are working
+ps -ef | grep "amazon" | wc -l | awk '{print $1}' : how many amazon process are working
+
+pipe will not sense the command from stdin so it will not pass to other command as ip
+
+date | echo "this"  -> will give op as this.
+
+awk : only specific part of the file(filter out)
+
+ps -ef | grep amazon \| awk -F" " '{print $2}' : how many amazon process are working 
+
+
+set -e : exit the script when there is an error
+set -x : print the command before executing it
+set -u : exit the script when there is an unset variable
+set -o pipefail : exit the script when there is an error in pipe
+
+
+logfile - find error in the log
+
+curl is used for providing url of anything whihc you want to do anything
+
+curl <links> | grep "error" : find error in the log 
+
+curl is also for downloading 
+another cmnd is wget
+differrence is curl share the informationw ith the user whereas wget cmd store the information in the log file.
+
+find command :  find any file in any folder directly 
+  -> find / -name pom.xml : find the pom.xml file in any folder
+  
+
+to go to root : 
+   sudo su -  -> root user 
+
+
+to go any other user :
+   sudo isha  -> isha user
+
+if , ifelse and for loop :
+
+   vim ifelse.sh
+    i
+    a = 2
+    b = 3 
+    if [ $a -eq $b ]
+    
+    then
+    echo "a is equal to b"
+    else
+    echo "a is not equal to b"
+    fi
+
+
+  // for loop 
+   for i in {1.100}; do echo $1; done
+
+  for 
+  do 
+     increment 
+  done 
+
+
+  trap : is used for trapping signal 
+  kill -9 pid : kill the process
+  kill -9 -1 : kill all the process
+  kill -9 -1 10 : kill process with pid 10
+
+
+  signal : ^C(one of signla )
+
+  write a script to list all the process :
+    ps -ef 
+    ps -ef | awk -F" "'{print $2}'
+
+   write a  script to print only error from a remote log :
+   curl google.com | grep href
+
+  write a shell script to print number divided by 3 and 5 not 15 :
+
+  #!/bin/bash
+ 
+ # divisible by 3 , divisible by 5  and not divisible by 15
+
+
+for i in {1..100};
+do
+if ([ 'expr $i % 3 == 0] || [ 'expr $i % 5 == 0] && [ 'expr $i % 15 != 0]);
+ then 
+   echo $i
+fi;
+done 
+
+
+write a script to print number of 's' in mississippi
+
+x = mississippi
+| grep -o "s" <<< "$x" | wc -l
+
+
+<<< : take as std input 
+o-> only print the match 
+wc : word count 
+l : return length
+
+
+Crontab : linux admin
+use for automate the task : eg , at 6 you need to share node healt daily 
+
+
+diff between soft link and hard link :
+  
+
+soft is like an alias(if original deleted ,soft link breaks ) wheresa hard is like a copy(for reuse)
+1. Hard Link
+
+A hard link is a mirror reference to the same file data (inode).
+
+✔ Key Points
+
+Points directly to the inode of the file.
+
+Original file and hard link are identical.
+
+If you delete the original file → hard link still works, because data is still present.
+
+Cannot link directories (to avoid loops).
+
+Cannot link files across different file systems/partitions.
+
+Hard link size = same as file size? No, size appears same but actually both share same data.
+
+inode number is same for both.
+
+✔ Command
+ln source_file hardlink_name
+
+✔ Example
+ln file.txt file_hard
+
+✔ If you delete file.txt?
+
+file_hard still works → data is not deleted until all hard links are removed.
+
+🟠 2. Soft Link (Symbolic Link)
+
+A soft link is like a shortcut or pointer to a file name.
+
+✔ Key Points
+
+Points to the path, not the inode.
+
+If original file is deleted → soft link breaks (becomes dangling).
+
+Can link directories.
+
+Can link across file systems.
+
+inode number is different.
+
+Soft link has its own size (the path string length).
+
+✔ Command
+ln -s source_file softlink_name
+
+✔ Example
+ln -s file.txt file_soft
+
+✔ If you delete file.txt?
+
+file_soft becomes broken → "No such file or directory".
+
+🟣 Tabular Difference
+Feature	Hard Link	Soft Link (Symbolic Link)
+Points to	inode (actual data)	file path
+Works after deleting original file?	✔ Yes	❌ No (broken)
+Can link directories?	❌ No	✔ Yes
+Cross-file-system support	❌ No	✔ Yes
+inode number	Same	Different
+Storage	No extra storage	Has its own file (small)
+Speed	Faster (direct inode)	Slightly slower (path resolution)
+
+  
+disadv of shell script :
+❌ Disadvantages of Shell Scripting
+1️⃣ Not Portable Across All Shells
+
+Different systems use different shells (bash, sh, zsh, ksh).
+
+A script written for one shell may not run or may break on another.
+
+2️⃣ Difficult to Debug
+
+Error messages are not very descriptive.
+
+Debugging and tracing issues can be time-consuming.
+
+3️⃣ Slow for Complex Tasks
+
+Shell scripts are interpreted, not compiled → slower execution.
+
+Not suitable for CPU-heavy tasks like ML, large computations, etc.
+
+4️⃣ Weak Error Handling
+
+Shell has very simple error handling (set -e, exit codes).
+
+Missing small checks can lead to incorrect execution or data loss.
+
+5️⃣ Security Risks
+
+Easy to make mistakes such as:
+
+using rm -rf incorrectly
+
+not quoting variables → command injection
+
+weak permission control
+
+Scripts can accidentally expose sensitive data.
+
+6️⃣ Hard to Maintain
+
+As the script grows, it becomes messy because:
+
+No strong typing
+
+No object-oriented structure
+
+Very flexible syntax → easy to create bugs
+
+Team maintenance becomes difficult.
+
+7️⃣ Limited Programming Features
+
+Shell lacks:
+
+Data structures (arrays are weak)
+
+Classes/objects
+
+Advanced libraries
+
+Multi-threading
+
+GUI support
+
+8️⃣ Dependent on System Commands
+
+Scripts rely heavily on external commands (grep, awk, sed, etc.)
+
+If command versions differ → script breaks.
+
+9️⃣ Error-Prone Syntax
+
+Missing a single quote, semicolon, or space can break the script.
+
+Whitespace sensitive → easy to make mistakes.
+
+🔴 Summary (One-Line Answer)
+
+Shell scripts are powerful but risky: hard to debug, not portable, insecure, slow for large tasks, and difficult to maintain.
+
+Is bash dynamic or statically typed and why ?
+   
+Bash is dynamically typed.
+
+✅ Why Bash is Dynamically Typed?
+
+Because variables in Bash do not have a fixed data type.
+You can assign any type of value (string, number, array, command output) to the same variable at any time.
+
+Example:
+x=10        # x holds an integer
+x="hello"   # now x holds a string
+x=$(ls)     # now x holds command output
+
+
+Bash doesn't enforce type checking, and it interprets the value based on how you use it.
+
+Key Reasons:
+✔ No need to declare data types
+declare a=5
+declare b="test"
+
+
+Both are valid without specifying types like int, float, char, etc.
+
+✔ Type is determined at runtime
+
+Bash decides how to behave with the variable when the command is executed, not before (unlike static typing).
+
+✔ Operations depend on context
+x=10
+y=20
+echo $((x+y))  # arithmetic context → treats as integers
+
+x="hello"
+echo $x world  # string context → treats as string
+
+🆚 If Bash were statically typed?
+
+You would have to do this:
+
+int x = 10;
+string s = "hello";
+
+
+Bash does NOT do this.
+
+🔥 Conclusion
+
+👉 Bash is a dynamically-typed scripting language because variables do not have fixed data types and can change type at runtime.
+
+how will you replace multiple occurences of string in a file .
+
+You can replace multiple occurrences of a string in a file using common Linux tools like sed, awk, or perl.
+The most commonly used and simplest is sed.
+
+✅ 1. Using sed (Most common)
+Replace all occurrences of "old" with "new" in a file
+sed -i 's/old/new/g' filename
+
+Explanation:
+
+-i → edit the file in-place
+
+s → substitute
+
+old → string to be replaced
+
+new → new string
+
+g → replace all occurrences in each line
+
+Without -i (just print result)
+sed 's/old/new/g' filename
+
+✅ 2. Replace only if the string contains special characters
+
+Use double quotes + escape special chars:
+
+Example replacing /etc/ → /var/:
+
+sed -i "s/\/etc\//\/var\//g" file
+
+
+Or choose another delimiter:
+
+sed -i 's|/etc/|/var/|g' file
+
+✅ 3. Using awk
+awk '{gsub(/old/,"new"); print}' filename > temp && mv temp filename
+
+
+gsub → replaces all occurrences in a line
+
+✅ 4. Using perl
+perl -pi -e 's/old/new/g' filename
+
+⭐ Most Recommended (Simple + Fast):
+sed -i 's/old/new/g' filename
+
+
+If you want, tell me what string you want to replace and I’ll give you the exact command.
+
+Explain about a network troubleshooting utility :
+  traceroute : will show the path of the packet from source to destination.
+  traceroute google.com : tells how much hop and taking time 
+  tracepath 
+
+  how will you sort list of names in a file ? 
+   Sort cmd 
+
+  how to manage logs of a system that generate huge log files everyday ?
+  using logrotate : it will rotate the log files automatically
+
+lec : 12 
+write a script to report the usage of aws in your project.
+     
+ first : why would somebody move to cloud Infrastructure?
+     reducing Management ovehead (own data center , own sever )
+     cost (pay as you go)
+
+  
+  having file in shell to have all the daily usage of ec2 ,s3,lambda , IAM etc that will be shared in reporting dashboard(for now we are using file)
+  common practice is this shell scripting will be integrating with cronjob(can script run on x or y timestamp).
+
+
+  Note :
+  for nano editor : use ctrl xy for save and exit
+  for vi /vim : use !qw
+
+  jq : json parser
+  yq : yaml parser
+
+
+  whenver you got stuch in git bash as not showing what yoy are typing , but actually typed ,then use 
+  stty echo
+
+  lec : 13 
+  write shell script which require github integration
+
+  talk to application using either api or cli 
+
+
+  there  is github docs from where you can get all the link of pullrequest and issues for runnign on shell script 
+
+How to work with it :
+#/bin/bash
+
+#Github api url
+API_URL = "https://api.github.com"
+
+#Github username and personal token
+
+USERNAME=$username
+TOKEN=$token
+
+#user and repository information
+REPO_OWNER=$2
+REPO_NAME=$1
+
+#function to make a get request to github api
+
+function github_api_get{
+  local endpoint = "$1"
+  local url = "${API_URL}/${endpoint}"
+
+
+  #send a get request to github api with authentication
+
+
+   curl -s -u "${USERNAME}:${TOKEN}" "$url"
+
+}
+
+
+#function to list user with read access to the repository
+
+
+funcion list_users_with_read_access{
+
+  local endpoint = "repos/${REPO_OWNER}/${REPO_NAME}/collaborators?per_page=100"
+
+  github_api_get "$endpoint"
+}
+
+
+lec 13 : Networking concept :
+
+IP address : usedto provide unique address to each device on the network.
+IPv4 format -> 172.16.3.4(varies : 0-255*0-255*0-255*0-255)
+total of 4 bytes(seperated by dot and each varies from 0-255)
+
+
+subnets : sub netwroking 
+divide the netwrok : 
+n1 ,n2..nx
+subnet helps in security , privacy and isolation.
+
+two type of subnet : private(doenot have access of internet) and public subnet(has access to internet)
+vpc: private nw.
+CIDR range is use to divide the network into different subnets.
+CIDR range : 1.1.1.1/24 (first 24 bits are network id and last 8 bits are host id (1-255)) , i.e 
+
+________ | ________ | ________ | ________
+  8 bits | 8 bits | 8 bits | 8 bits
+  255    | 255    | 255    | 255
+  0-255  | 0-255  | 0-255  | 0-255
+  89.0.142.86/24 (255-255-255-0/24) (255-255-255-255) (255-255-255-255) (255-255-255-255)
+  89.0.142.86/24 (255-255-255-0/24) (255-255-255-255) (255-255-255-255) (255-255-255-255)
+  that means in 32 bits , 24 bits are fix which will be netwrok id and 8 bits are host id
+  10.0.0.0/8 => 32 -8 =24 bits therefore , 2^24 = 256*256*256
+  10.0.0.0/16 => 32 -16 = 16 bits therefore , 2^16 = 256*256
+  10.0.0.0/24 => 32 -24 = 8 bits therefore , 2^8 = 256
+  10.0.0.0/32 => 32 -32 = 0 bits therefore , 2^0 = 1
+   
+   Note : 192,172,10 are mostly used for 1st byte of ip address . as these are used for private network.
+
+ports : port number which is used to access the server.
+
+
+Git/github: version control system :
+to major problem :
+   1) sharing
+   2) version
+
+early version control system :
+   CVS (centralized version control system)
+  
+   SVN(centralized version control system)
+   
+   GIT(distributed version control system)
+
+diff between centralized and distributed :
+   | Feature                 | Centralized VCS          | Distributed VCS            |
+| ----------------------- | ------------------------ | -------------------------- |
+| Repository              | Single central repo      | Each user has full repo    |
+| Offline Work            | ❌ Not possible           | ✅ Possible                 |
+| Speed                   | Slow (depends on server) | Fast (local operations)    |
+| Single Point of Failure | ❌ Yes                    | ✅ No                       |
+| Example Tools           | SVN, CVS                 | Git, Mercurial             |
+| Branching & Merging     | Harder, slower           | Very easy & fast           |
+| Collaboration           | Needs network            | Can commit locally anytime |
+
+
+fork : you create an entirre copy of original source.
+
+
+git vs github :
+git (opensource) -can download 
+github (built effiecient sol on top of git )-> usulability,commit,review,management.
+
+✅ Git vs GitHub — Easy & Interview-Ready Explanation
+1. Git
+What it is:
+
+Git is a Distributed Version Control System (DVCS).
+
+Purpose:
+
+It is used to track changes in your source code and manage versions locally on your computer.
+
+Key points:
+
+Installed on your system
+
+Runs using commands (git init, git add, git commit, etc.)
+
+Does not require the internet
+
+Stores versions locally
+
+Manages branching, merging, reverting, etc.
+
+Examples of usage:
+
+Creating a repository
+
+Committing code
+
+Branching and merging
+
+Working offline
+
+2. GitHub
+What it is:
+
+GitHub is a cloud-based hosting service for Git repositories.
+
+Purpose:
+
+Used to store repositories online and collaborate with others.
+
+Key points:
+
+A website/platform
+
+Requires internet
+
+Hosts your Git repositories remotely
+
+Provides UI + tools for collaboration
+
+Offers features like Pull Requests, Issues, CI/CD, Actions, Wikis
+
+Examples of usage:
+
+Pushing code to cloud
+
+Pull requests
+
+Sharing your repository with others
+
+Team collaboration
+
+Open-source contributions
+
+| Feature                       | Git                                 | GitHub                        |
+| ----------------------------- | ----------------------------------- | ----------------------------- |
+| Type                          | Version Control System              | Cloud hosting platform        |
+| Installed on                  | Local machine                       | Online website                |
+| Internet required             | ❌ No                                | ✅ Yes                         |
+| Stores code                   | Locally                             | Remotely                      |
+| Main Use                      | Tracking and managing code versions | Sharing code & collaboration  |
+| Examples of commands/features | commit, merge, branch               | pull request, issues, actions |
+| Owner                         | Linus Torvalds                      | Microsoft                     |
+
+Git = Tool for version control.
+GitHub = Website that hosts Git repositories online.
+
+
+git cmd for devops :
+
+
+first download git : git scm
+
+on script : git init : initialize git repository
+
+3 cmd :
+ git add ,git commit , git push
+
+ls -la (all hidden file)
+  if .git available that means it is tracking all the code
+
+  ls .git:
+    HEAD -> master
+    config -> 
+    description
+    hooks
+    info
+    objects(everything git tack as object)
+    refs ->
+    
+
+✅ What is .git?
+
+.git is the heart of a Git repository.
+It stores everything Git needs: commits, branches, config, logs, objects, etc.
+
+When you run:
+
+ls .git
+
+
+You usually see something like:
+
+config
+description
+HEAD
+index
+hooks/
+info/
+objects/
+refs/
+logs/
+packed-refs
+FETCH_HEAD
+ORIG_HEAD
+
+
+Let's explain each one.
+
+🟦 1. config
+
+Contains repository-specific Git configuration.
+
+Example: username, remotes, branch settings, etc.
+
+Similar to global ~/.gitconfig but only for this repo.
+
+🟨 2. description
+
+Used by GitWeb (a web interface for Git).
+
+Can ignore for normal use.
+
+Just contains repo description.
+
+🟥 3. HEAD
+
+Points to the current branch you are working on.
+
+Example content:
+
+ref: refs/heads/main
+
+
+If detached HEAD, it points to a commit instead of a branch.
+
+🟩 4. index
+
+Git’s staging area file.
+
+Contains information about what will go in the next commit.
+
+Called the "Git index" or "cache".
+
+🟪 5. hooks/
+
+Contains scripts that run on Git events:
+
+pre-commit
+
+post-merge
+
+pre-push
+
+You can automate tasks here (formatting, tests, etc.).
+
+🟦 6. info/
+
+Contains additional info like:
+
+exclude → files ignored locally (like .gitignore but local)
+
+Useful for ignoring personal files that should not go in .gitignore.
+
+🟫 7. objects/
+
+This is the most important folder in Git.
+
+It stores all actual data:
+
+Commits
+
+Trees
+
+Blobs
+
+Tags
+
+Everything is stored in compressed form using SHA-1 hashes.
+
+Git is basically a key-value database, and this folder is the database.
+
+🟧 8. refs/
+
+Stores references to:
+
+heads (branches)
+
+tags
+
+remotes
+
+Structure:
+
+refs/
+  heads/      # local branches
+  remotes/    # remote-tracking branches
+  tags/       # tags
+
+
+Example:
+
+refs/heads/main → points to latest commit hash
+
+🟩 9. logs/
+
+Logs for:
+
+Branch movements
+
+HEAD changes
+
+Useful for recovering lost commits using git reflog.
+
+🟥 10. packed-refs
+
+Stores refs (branches, tags) in a packed/optimized format.
+
+Git uses this for large repos to improve speed.
+
+Replaces loose files from refs/.
+
+🟦 11. FETCH_HEAD
+
+Stores information about the last git fetch operation.
+
+Helps with merges after fetching.
+
+🟧 12. ORIG_HEAD
+
+Stores the previous HEAD during:
+
+merges
+
+resets
+
+You can recover from mistakes using it.
+
+🟨 13. COMMIT_EDITMSG
+
+(Shown sometimes)
+
+Stores the commit message currently being written.
+ 
+
+| File/Folder     | Purpose                                 |
+| --------------- | --------------------------------------- |
+| **config**      | Repo-specific Git config                |
+| **description** | Description for GitWeb                  |
+| **HEAD**        | Points to current branch                |
+| **index**       | Staging area                            |
+| **hooks/**      | Scripts for Git events                  |
+| **info/**       | Extra ignore rules, metadata            |
+| **objects/**    | Actual Git data (commits, blobs, trees) |
+| **refs/**       | Branches, tags, remote refs             |
+| **logs/**       | Internal logs (reflog)                  |
+| **packed-refs** | Optimized refs storage                  |
+| **FETCH_HEAD**  | Info after fetch                        |
+| **ORIG_HEAD**   | Backup for resets/merges                |
+
+
+git status : show the status of current working directory
+ here will show calculator.sh is untracked file
+
+it will add in the git
+git add calculator.sh
+
+git status : no untracked file
+
+but when i made changes in calculator.sh after adding into git 
+and check 
+git status : will show calculator.sh is modified
+
+ git diff -> to see exact changes made in the file.
+
+ git diff calculator.sh -> to see exact changes made in the file.
+
+ git commit -m "this is my first version" -> to commit changes made in the file.
+
+ git status: On branch main    nothing to commit.
+
+ now change in calculator.sh 
+ git status : modified : calculator.sh
+
+ git add calculator.sh
+ git stauts : changes to be commited
+ git commit -m "this is my second versin" 
+
+ git log : will show commit history
+will show with id off all the version 
+to stay with previous version :
+ git reset --hard <commit id>
+
+ //how to share the code:
+  github or selfhosted git or bitbucket 
+
+  lec : 16 
+
+ Git branching strategy
+ ===============================
+
+ branch : seperation 
+
+ master : main branch
+
+feature branch is created to have larger feature in it and later onmerge it into main branch.
+
+Release branch : any application is for delevering the customer , inorder to deliver it , usually we build the application from release branch instead of main branch.
+
+other branch 
+hot fix : bug fix(which customer required , happens after release)
+
+Interview Q/A in git/github:
+
+nano calculator.sh
+#!bin/bash
+a= 10
+b = 20
+c = a+b
+
+How to initialize git :
+  git init : will create .git folder
+
+when do ls : will show .git folder
+
+ls .git/hooks/pre-commit : will show pre-commit file
+
+to see who made changes(track) :
+  git log : will show commit history
+
+git push : to push into github(git repository)
+
+  
+git clone "<url>" : to clone from github
+will download this repository and then we can use push command for that.
+
+or use git remote add "<repository name>"
+
+to pull or clone from github or any other repository we will use same command :
+   git clone <HTTP CODE> and asked for password 
+  
+  //using ssh :
+  here it will ask for public key 
+
+  if dont have public key then use :
+  ssh-keygen -t rsa   -> will generta public and private access key
+
+  then search as 
+   nano /Users/isha/.ssh
+   
+   and will have multiple file with .ssh
+
+now in github , you will have setting and new  ssh keys
+there copied the command which is inside id_rsa.pub
+
+
+diff between git clone and git fork ?
+Difference Between git clone and git fork
+🔹 1. What is git clone?
+
+git clone creates a local copy of a remote repository on your system.
+
+✔️ Key Points:
+
+It does not create a new repository on GitHub.
+
+You simply copy someone’s repo into your local machine.
+
+You cannot directly push to the original repo unless you have permission.
+
+✔️ Example:
+git clone https://github.com/user/project.git
+
+
+👉 This creates a local folder containing the project.
+
+🔹 2. What is git fork?
+
+git fork creates a new copy of someone’s repository in your own GitHub account.
+
+✔️ Key Points:
+
+Performed on GitHub, not in the terminal.
+
+Creates your own independent repo (your-username/project).
+
+You have full permission to edit and push.
+
+Often used to contribute to open-source projects through Pull Requests.
+
+✔️ Workflow:
+
+Fork the original repo → GitHub makes a copy under your account.
+
+Clone your fork:
+
+git clone https://github.com/your-username/project.git
+
+
+Make changes → push to your fork → create a Pull Request to contribute.
+
+| Feature                   | `git clone`                | `git fork`                   |
+| ------------------------- | -------------------------- | ---------------------------- |
+| Creates a copy on GitHub? | ❌ No                       | ✅ Yes                        |
+| Creates a local copy?     | ✅ Yes                      | ➡️ Done after forking        |
+| Permission to push?       | ❌ No (unless collaborator) | ✅ Yes                        |
+| Purpose                   | Download the code          | Contribute to someone’s repo |
+| Where used?               | Git terminal               | GitHub website               |
+| Creates independent repo? | ❌ No                       | ✅ Yes                        |
+
+clone and fork :
+clone is used for downloading the repository whereas fork is used for copying the repository.
+
+   
+ to create branch :
+ 1) git branch <branch name>
+ 2) git checkout -b <branch name> 
+
+
+ to switch bw branch 
+  git checkout main -> switch to main
+
+to merge from one branch to another branch :
+git merge , git rebase , git cherry-pick
+
+
+Note : division is a branch
+  git log division or git checkout division
+
+
+commit id will get from log
+  git cherry-pick <commit id> -not for multiple commitid 
+
+
+
+//create new branch :
+  git checkout -b mergeExample
+
+  nano calculator.sh
+  #multiplication
+
+git add calculator.sh
+git commit -m "this is my third version"
+git log 
+git checkout main
+git checkout -b rebase example
+nano calculator.sh
+#percentage
+git add calculator.sh
+git commit -m "this is my fourth version"
+git log --oneline 
+git log mergeExample --oneline
+git log rebaseExample --oneline
+git checkout main
+
+>main : 
+
+  git merge mergeExample
+  git log 
+  git rebase rebaseExample
+ 
+ merge and rebase is basically 
+ merge changes are updated always on top(not linear)
+
+ rebase changes are updated linearly
+ ✅ 1. What is git merge?
+
+git merge combines two branches and creates a merge commit.
+
+✔️ Key Points
+
+Keeps full commit history → non-linear.
+
+Creates an extra merge commit.
+
+Easier to understand, safer.
+
+Preferred for shared/team branches.
+
+📌 Diagram (merge)
+A --- B --- C   (main)
+         \
+          D --- E   (feature)
+
+
+After merge:
+
+A --- B --- C --------- M   (main)
+         \            /
+          D --- E    (feature)
+
+
+📌 M = merge commit
+History becomes non-linear.
+
+📘 Command
+git checkout main
+git merge feature
+
+✅ 2. What is git rebase?
+
+git rebase moves your branch on top of another branch's latest commit.
+
+✔️ Key Points
+
+Rewrite history (creates new commits).
+
+Produces clean, linear history.
+
+Preferred for personal branches.
+
+Avoid rebasing shared branches.
+
+📌 Diagram (before rebase)
+A --- B --- C   (main)
+         \
+          D --- E   (feature)
+
+
+After rebase on main:
+
+A --- B --- C --- D' --- E'   (feature)
+
+
+📌 D' and E' are new commits.
+
+History becomes clean and linear.
+
+📘 Command
+git checkout feature
+git rebase main
+
+🔥 Side-by-Side Comparison
+Feature	git merge	git rebase
+Commit history	Non-linear	Linear
+Creates merge commit?	✅ Yes	❌ No
+Rewrites history?	❌ No	✅ Yes
+Safe for shared branches?	✅ Yes	❌ No
+Use case	Combining finished work	Clean, linear commit history
+Difficulty	Easy	Advanced
+🧠 Simple Analogy
+Merge
+
+Like combining two roads into a highway. You keep both paths visible.
+
+Rebase
+
+Like taking your car and driving it onto a new, cleaner express lane, pretending you always were there.
+
+
+lec :18 
+deploy and expose application to aws :
+
+
+step 1 : clone repo :
+    git clone <url> in the terminal(local system)
+
+
+    go to that file : cd <name of file>
+                    : cd AWS-Session
+
+step 2 :   
+
+pov : .env file is used to store credentials and also data which are being used most frequestly.
+
+ go to aws console :
+   IAM : is used for specifying role to member in each section of aws .
+
+   steps : 
+    IAM > Users >   
+      users Detail : ishaVerma
+     enable console access :
+      customPassword : isha
+    set permissions :
+        you can select in 3 ,group will have multiple permission can be added .
+        Attach permission directly :
+         administator access
+        
+        click on create user
+
+      go in user and check and created or not.
+     step 4 : copy the link and open in browser
+     with username you have given and password you have given.
+     acc id is rootaccout id.
+     and then username and password .
+
+     create ec2 instnce : used for setup remote server 
+     launch instance :
+       demo-ec2-instance
+       quickstart : ubuntu 20.04 LTS
+       region : us-east-1
+       instance type : t2.micro
+       key pair : create and have iit 
+       security group : default
+       launch instance 
+
+      copy public add 
+      click on connect :
+      copy ssh client  
+
+      ssh -i "path of key pair" "username"@"public ip address"
+      connect to ec2 instance :
+        install git :
+          sudo apt install git
+
+          git --version
+
+          git clone <url>
+          git clone https://github.com/Ishaverm/AWS-Session.
+          cd AWS-Session
+          ls -a (hidden file)
+
+     then run : will not run 
+     change in security group :
+        edit inboud rule :
+           port : 3000 rest same 
+ now application will run 
+         
+documentation : Digital Ocean
+
+
+lec : 19 
+=================
+
+AWS services for devOps : 
+  
+ 1) EC2 
+ 2) VPC(private)->secure
+      security 
+      CIDR
+      Inbound
+      OutBound
+ 3) EBS(volume)
+ 4) s3(storage)
+ 5) IAM(Identity and access management) 
+ 6) CloudWatch (monitoring)
+ 7) lambda (correlate with cloudwacth -serverless computer , for short actions)
+
+ ✅ 1) EC2 (Elastic Compute Cloud)
+
+Think of EC2 as a virtual computer in the cloud.
+
+You create a server → choose RAM, CPU, OS
+
+You install apps, run code, host backend
+
+You control everything (like your own laptop but in AWS)
+
+➡️ EC2 = Virtual Machine in the cloud
+
+✅ 2) VPC (Virtual Private Cloud)
+
+A VPC is your private network inside AWS — like your own mini-internet.
+
+Inside VPC:
+
+🔹 CIDR
+
+Defines your IP range (example: 10.0.0.0/16)
+
+🔹 Security Groups
+
+Firewall for EC2
+
+Controls what traffic can come in (Inbound) and go out (Outbound)
+
+Example:
+
+Inbound: allow port 22 (SSH)
+
+Outbound: allow all
+
+➡️ VPC = Your secure network + firewalls + IP ranges
+
+✅ 3) EBS (Elastic Block Store)
+
+EBS is storage for EC2 — like a hard disk.
+
+Attach to EC2 like a C: drive
+
+Stores OS, application files, database data
+
+Persistent: data stays even if EC2 stops
+
+➡️ EBS = Hard Disk for EC2
+
+✅ 4) S3 (Simple Storage Service)
+
+S3 is unlimited storage for files.
+
+Store images, backups, logs, videos, documents
+
+Very cheap
+
+Used everywhere in AWS
+
+➡️ S3 = Cloud Folder / Bucket for files
+
+✅ 5) IAM (Identity and Access Management)
+
+Controls who can access what in AWS.
+
+Users
+
+Groups
+
+Roles
+
+Permissions (policies)
+
+Example:
+You can allow a user to access S3 but not EC2.
+
+➡️ IAM = Security system for users & permissions
+
+✅ 6) CloudWatch (Monitoring)
+
+CloudWatch monitors:
+
+CPU usage
+
+RAM usage
+
+Logs
+
+Errors
+
+Application events
+
+You can set alarms:
+
+Example: If CPU > 80% → send alert
+
+➡️ CloudWatch = Monitoring + Alerts + Logs
+
+✅ 7) Lambda (Serverless Compute)
+
+Lambda runs code without servers.
+
+No EC2 needed
+
+You only pay per execution
+
+Good for small tasks (email sending, log processing, automation)
+
+Often paired with CloudWatch:
+
+CloudWatch event triggers a Lambda function
+
+➡️ Lambda = Run code automatically without managing servers
+
+⭐ Final Super-Simple Summary for DevOps
+Service	What it is	Think of it as
+EC2	Virtual machine	A computer
+VPC	Private secure network	Your own internet
+Security Group	Firewall	Gatekeeper
+EBS :	Disk for EC2	Hard drive
+S3	:Object storage	Google Drive
+IAM:	Permissions	Key & lock system
+CloudWatch	:Monitoring & logs	CCTV + alarms
+cloudTrail	:Monitoring & logs(API logs)
+Lambda	:Serverless compute	Auto-triggered functions
+
+
+8.) Cloud Build Services :
+   CI/CD -> jenkins
+   AWWS code pipeline
+   AWS code build
+   AWS code deploy
+
+   8) Cloud Build Services (CI/CD Tools)
+
+CI/CD means:
+
+CI → Continuous Integration
+Automatically build and test your code whenever you push changes.
+
+CD → Continuous Deployment/Delivery
+Automatically deploy your code to servers (EC2, ECS, Lambda, etc.)
+
+These tools help automate your software development process.
+
+⭐ 1) Jenkins (most popular CI/CD tool)
+What it is:
+
+An open-source automation tool.
+
+You install it on your own server (EC2 or local).
+
+You write “Jenkins pipelines” → steps to build, test, deploy code.
+
+Simple example:
+
+Every time you push to GitHub → Jenkins automatically:
+
+Pulls your code
+
+Builds it
+
+Runs tests
+
+Deploys to EC2/S3/ECS
+
+➡️ Jenkins = CI/CD automation you control yourself
+
+⭐ 2) AWS CodePipeline
+What it is:
+
+AWS’s fully managed CI/CD pipeline service.
+
+No server needed (AWS handles everything).
+
+How it works:
+
+You define stages:
+
+Source (GitHub / CodeCommit)
+
+Build (CodeBuild)
+
+Deploy (CodeDeploy/ECS/Elastic Beanstalk)
+
+Pipeline automatically triggers when new code is pushed.
+
+➡️ CodePipeline = Complete CI/CD workflow automation in AWS
+
+⭐ 3) AWS CodeBuild
+What it is:
+
+A build server provided by AWS.
+
+Compiles your code, runs tests, builds Docker images.
+
+You give it a file: buildspec.yml
+This file contains commands like:
+
+phase:
+  build:
+    commands:
+      - mvn package
+      - npm install
+
+
+➡️ CodeBuild = AWS version of Jenkins Build step
+
+⭐ 4) AWS CodeDeploy
+What it is:
+
+A deployment automation tool.
+
+Deploys code to:
+
+EC2
+
+On-prem servers
+
+ECS
+
+Lambda
+
+Supports:
+
+Blue-Green Deployment
+
+Rolling Deployment
+
+Canary Deployment
+
+Example:
+CodeDeploy installs your new version on EC2 and restarts the service safely.
+
+➡️ CodeDeploy = Automatic deployment to servers
+
+🎯 Putting it all together (Simple Flow)
+🔹 If you use Jenkins:
+
+GitHub → Jenkins → Build → Deploy to EC2
+
+🔹 If you use AWS CI/CD tools:
+
+GitHub → CodePipeline → CodeBuild → CodeDeploy → EC2/ECS/Lambda
+
+
+
+🎉 Super Simple Summary for Noobs
+Service	What it does	Think of it as
+Jenkins	Builds, tests & deploys code	A robot that automates everything
+AWS CodePipeline	Full CI/CD pipeline	Railway track controlling the entire workflow
+AWS CodeBuild	Builds/compiles code	A machine that writes and tests your code
+AWS CodeDeploy	Deploys code to servers	A robot installer for EC2/ECS/Lambda.
+
+9) Monitor CLoud configuration
+       - AWS configuration:
+
+10) Billing and cost management
+       - AWS cost management:
+
+11) AWS KMS (Key Management Service)
+       - AWS KMS = Encryption service
+
+12) AWS EKS(Elastic Kubernetes Service)
+       - AWS EKS = Kubernetes on AWS
+   
+13) Container service
+Fargate(without kubernetes) ,ECS (Elastic Container Service)
+       
+diff between EKS and ECS :
+   : 
+
+| Feature        | **EKS**                                     | **ECS**                                |
+| -------------- | ------------------------------------------- | -------------------------------------- |
+| Type           | Kubernetes service                          | AWS-native container service           |
+| Complexity     | High                                        | Low                                    |
+| Learning Curve | Steep                                       | Easy                                   |
+| Multi-Cloud    | Yes                                         | No                                     |
+| Pricing        | More (control plane + nodes)                | Cheaper                                |
+| Use Case       | Big teams, microservices, Kubernetes setups | Simple deployments, startups, AWS-only |
+
+14) ELK (Elasticsearch, Logstash, Kibana)
+       - ELK = Elastic stack
+
+  
+20 . Configuration Management with Ansible
+===================================================
+
+Configuration management :
+   how to manage configuration of the software.
+
+before devops there were system administator , builder configuration engineers
+
+
+  system admin -> On premises server(bunch of server (50 on linux , 25 on ubuntu,23 on centos))
+   you have to do on server: updgrade 
+                             secure patches
+                              installation
+  
+  this  will create huge difficult for system admin
+  on entire thing move to cloud where no of servers is inc 
+
+  now problem has become even bigger , 
+   on windows/linus -> write on powerdhell or shell -> distribution among ->(ubuntu ,centos ,windows)
+   now there are 3 diffrent distro (ubuntu ,centos ,windows) , we have to configure on each server
+and not confirmhether it will run or not
+this was the peoblem ,to overcome , one tool comes up -> Configuration Management.
+
+
+
+Configuration management :
+   how to manage configuration of the multiple server.
+   popular management tool : 
+   1) ansible -> Most number of users.(redHat)
+   2) puppet
+   3) chef
+   4) Salt 
+
+   why ansible ?
+    puppet is pull mechanism whereas ansible is push mechanism.
+
+  ✅ Why is Ansible the Most Widely Used? (Simple Explanation)
+1️⃣ Ansible is Agentless
+
+No agent/software is required on client machines.
+
+Uses SSH to connect remotely.
+
+Means:
+
+No maintenance of agents
+
+No agent crashes
+
+No agent updates
+
+Less overhead
+
+🟢 One of the biggest reasons companies prefer Ansible.
+
+2️⃣ Easy to Learn (YAML-based)
+
+Ansible uses YAML (playbooks) which is simple and human-readable:
+
+- name: install apache
+  apt:
+    name: apache2
+    state: present
+
+
+Compared to Puppet/Chef (Ruby-based DSL) → harder to learn.
+
+🟢 A noob can learn Ansible in 1–2 days.
+
+3️⃣ No Master Server Required
+
+Puppet and Chef need a master-server architecture.
+
+Ansible works peer-to-peer.
+
+Just run commands from your control machine.
+
+🟢 Simple architecture → easy setup → low cost.
+
+4️⃣ Very Good for Ad-hoc Tasks
+
+Need to run a quick command on 100 servers?
+
+ansible all -a "df -h"
+
+
+Puppet/Chef → not designed for this.
+
+5️⃣ Most Popular in Cloud + DevOps World
+
+All cloud providers (AWS, Azure, GCP) support Ansible officially.
+
+Terraform + Ansible together are industry standard.
+
+🟢 Works great for CI/CD, infra automation, configuration management.
+
+6️⃣ Huge Community + Pre-built Modules
+
+Ansible has:
+
+3000+ modules
+
+Tons of ready-made playbooks
+
+Large community, quick support
+
+Puppet/Chef have smaller and older ecosystems.
+
+🎯 Summary in One Line
+
+👉 Ansible is popular because it’s simple, agentless, lightweight, easy to learn, and fits DevOps workflows perfectly.
+
+| Feature              | **Ansible**                            | **Puppet**                              | **Chef**                                    |
+| -------------------- | -------------------------------------- | --------------------------------------- | ------------------------------------------- |
+| **Language**         | YAML (Very easy)                       | DSL + Ruby                              | DSL + Ruby                                  |
+| **Architecture**     | *Agentless* (uses SSH)                 | Agent-based (Master–Agent)              | Agent-based (Master–Agent)                  |
+| **Learning Curve**   | **Very easy**                          | Moderate                                | Hard                                        |
+| **Setup difficulty** | Very simple                            | Medium                                  | Complex                                     |
+| **Speed**            | Fast for small/medium infra            | Consistent, scalable                    | Slow due to Ruby and client-side processing |
+| **Best For**         | Beginners + Cloud automation + DevOps  | Large enterprises with heavy compliance | Complex infra with Ruby-skilled team        |
+| **Push/Pull**        | **Push-based**                         | Pull-based                              | Pull-based                                  |
+| **Scalability**      | Good                                   | **Excellent**                           | Good                                        |
+| **Community**        | Very large & active                    | Mature                                  | Moderate                                    |
+| **Use Cases**        | Automation, provisioning, ad-hoc tasks | Strict configuration management         | Complex multi-step workflows                |
+| **Cost**             | Free & open source                     | Open source + Paid Enterprise           | Open source + Paid Enterprise               |
+
+
+🧠 Explain Like I'm 5 (Simple Explanation)
+1️⃣ Ansible
+
+Works without installing anything on target servers.
+
+Uses SSH.
+
+Very easy to write in YAML.
+
+Best for someone new to DevOps.
+
+👉 “Plug and Play, very easy, no agents.”
+
+2️⃣ Puppet
+
+Requires an agent installed on every server.
+
+Uses Master–Agent model.
+
+Very reliable for large companies.
+
+Uses Ruby-like language.
+
+👉 “Heavy duty tool for big enterprises.”
+
+3️⃣ Chef
+
+Also agent-based like Puppet.
+
+Very Ruby-heavy.
+
+Good for complex configurations but harder to learn.
+
+👉 “Powerful but complex, suitable for expert teams.”
+
+🎯 Which One is Most Popular Today?
+Ansible → By far the most used
+
+Because:
+
+Easy
+
+Agentless
+
+Faster to adopt
+
+Works well with Cloud, Docker, Kubernetes, CI/CD
+
+Companies want simple, fast tools → Ansible wins.
+
+📝 Interview-Ready One-Line Answers
+❓ Why is Ansible more popular than Puppet and Chef?
+
+Because Ansible is agentless, easy to learn, uses simple YAML syntax, and fits perfectly in modern DevOps and cloud workflows.
+
+❓ What’s the main difference between Ansible, Puppet, and Chef?
+
+Ansible = Agentless push automation, Puppet/Chef = Agent-driven pull configuration management.
+
+❓ Which is best for a beginner?
+
+Ansible.
+
+1) Inventory and dynamic inventory.
+
+
+Ansible disadv :
+
+   difficult with windows 
+   difficult to Debugging
+   difficult to performmance(paraller execution)
+
+ANsible interview question :
+   ANsible uses which programing lang : python, and can aslo we add module using python
+   ANsible support linux and windows? :yes for linux protocol is ssh and for windows , winRm
+   diff between chef vs puppet vs ansible.
+   what ansible uses lang : Yaml (to write playbooks)
+   does ansible support all cloud provider : yes, only thing matter is public and ssh is allowed
+   what is ansible module : it is a set of modules that can be used to perform various tasks on the target systems
+
+   lec : 21 
+   ===========
+
+   create ec2 instance wuth ubuntu 
+   inside instance :
+      sudo apt update
+
+      sudo apt install ansible
+
+
+  I have 2 server : Anisble(ubuntu) server and target(ubuntu)  server , so using ansible server we will config the target server
+  note for now (31.13.197 -> ansible, rest : target) and for sir(172-31-53-60 : ansible , rest : target)
+
+
+  if you access directly in ansible using private key of target it will ask for password
+     ssh <private key of target>
+     paasword : 
+
+
+     another way :
+
+     ssh-keygen : will create all the public , private key , just press enter enter and enter , you will get one folder /home/ubuntu/.ssh
+     ls /home/ubuntu/.ssh
+     w=you will get    
+        authorized_keys  id_ed25519  id_ed25519.pub  known_hosts
+         .pub : publi 
+         without it is Private
+
+         always share public key
+
+         cat /home/ubuntu/.ssh/id_ed25519.pub
+         -> public key will be generated , copy it 
+
+         and now go to target server
+            genereta key gen here as well ;
+               ssh-keygen
+               all the key will be genretaed just by enter 
+               ls ~/.ssh/
+               > authorized_keys  id_ed25519  id_ed25519.pub 
+
+               nano ~/.ssh/authorized_keys
+               -> paste the public key of ansible serve
+Now go to ansible one and paste the private key of target server
+    ssh <private key>
+
+    you will able to authenticate without any password
+    now ansible will able to access target server without any password.
+
+    and server will be changed to trget one 
+    to get back to ansible server :
+    exit
+
+    Now in ansible , do your work :
+
+    Note : like in python , we call python file , in ansible , we call playbooks
+    so ansible playbooks => ansible filr which are written in yaml
+
+    you can also run ansible command from the cli .
+
+    those command for which you dont need playbooks to write like simple ansible command , the we call it ansible adhoc command.
+
+    inventory : file which store ip address of target server , orthe playbooks
+
+    nano inventory
+    <private key of target server>
+
+    cat inventory :
+    <private key of target server>
+
+    ls 
+    inventory
+
+    ansible -i inventory all -m "shell" -a "touch devopsclass"
+    ->172.31.6.158 | CHANGED | rc=0 >>
+
+
+    🟢 Step-by-step explanation
+1️⃣ ansible
+
+This runs a one-time ad-hoc Ansible command (not a playbook).
+
+2️⃣ -i inventory
+
+-i means use this inventory file.
+
+So Ansible will read the inventory file to know:
+
+which servers exist
+
+their IPs / hostnames
+
+SSH details
+
+Example inventory:
+
+[servers]
+192.168.1.10
+192.168.1.11
+
+3️⃣ all
+
+This means:
+✅ Run the command on all hosts mentioned in the inventory.
+
+You can replace it with a specific group:
+
+ansible servers -m ...
+
+4️⃣ -m "shell"
+
+-m means module.
+
+Here the module name is shell → runs normal Linux shell commands.
+
+5️⃣ -a "touch devopsclass"
+
+-a means arguments for the module.
+
+Here you're running the shell command:
+
+touch devopsclass
+
+
+This will create an empty file named devopsclass on each target server.
+
+   ls -ltr 
+   will show devopsclass as file
+   Shows the files and folders in the current directory.
+
+2️⃣ -l
+
+Long format
+Shows extra details like:
+
+permissions
+
+owner
+
+group
+
+size
+
+date modified
+
+filename
+
+3️⃣ -t
+
+Sort by time (modification time).
+Newest files come last (by default).
+
+4️⃣ -r
+
+Reverse order.
+So instead of newest → oldest
+It becomes oldest → newest.
+
+⭐ Final Meaning of ls -ltr
+
+👉 List files in long format, sorted by modification time, from oldest to newest.
+
+Now suppose there are multiple servers(target)
+1) dbserver
+2) webserver
+
+now run certain no of playbook in dbserver and run certain in webserver
+
+so you can do grouping of server in inventory 
+[dbserver]
+172.31.6.158
+[webserver]
+172.31.6.159
+
+cmd : ansible -i inventory all -m "shell" -a "touch devopsclass"
+cmd : ansible -i inventory webserver -m "shell" -a "touch devopsclass"  
+
+How to write ansible playbook 
+   for multiple task :
+      eg : Install Nginx , restart Nginx
+
+      nano first-playbook.yml
+
+      ---   -> indicate  file
+     - name: Install and Start Nginx
+       hosts : all      -> servers where you want to download
+       become : root    -> make ansible user as root user
+
+       tasks :
+         -name : Install Nginx
+          shell : apt install Nginx
+
+          or  (this is more generic way)
+        -name : Install Nginx
+         apt :
+           name : Nginx
+           state : present
+        -name : Start Nginx
+         shell : systemctl start Nginx
+
+         or
+        -name : Start Nginx
+         service :
+           name : Nginx
+           state : started
+        
+      
+
+      Now save the file : ^C + xy or wq!
+
+      now to run it :
+        ansible-playbook -i inventory first-playbook.yml
+
+        gather fact : will collect all server and authentication
+
+        to check it : sudo systemctl status Nginx
+
+
+        ansible-playbook -i inventory first-playbook.yml
+        -vvv -> very verbosity , debug logs
+
+
+
+        nano kubernetes.yml
+
+
+        create 3 Ec2 instances on aws (Terraform)
+        configure 1 of those ec2 instances as master(ansible)
+        configure 2 of those ec2 instances as worker(ansible)
+        
+
+        ansible roles : 
+           effiecient way to write playbooks, improve your efficiency to write ansible playbook
+           eg : configure kubernetes cluster using ansible(have 50-60 tasks ) -here we can use ansible roles
+
+               ->ansible-galaxy role init kubernetes
+
+
+               mkdir second-playbook
+               cd second-playbook
+               ansible-galaxy role init kubernetes
+               -> role kubernetes was created successfully
+               ls
+               kubernetes
+               ls kubernetes/
+               kubernetes/vars
+               kubernetes/tasks
+               kubernetes/defaults
+               kubernetes/meta
+               kubernetes/main.yml
+
+
+lec : 22
+
+Infrastructure as a  code :(theory)
+
+problem ,use cases and solution
+
+you can use cli or cft(cloud formation template) of aws to create multiple servers instead of manually doing it.
+
+Now costing is high , you want to shift from aws to azure or gcp then you hhave to right again and create everything on azure resource manager.
+for onpremises : openStack.(heat template)
+
+ and also Now a days people are using hybrid cloud. like storage(aws) and devops(azure)
+
+ and now to solve this problem ,Terraform comes into picture.
+
+
+ Terraform -> API as a code y=s=using which you can automate any provider
+    develop by HashiCOrp.
+
+
+    Terraform will take care of automating the request.
+
+lec : 23 
+===============
+Everything about Terraform :
+================
+
+
+
+
+
+        
+       
+
+
+
+
+
+
+
+
+          
+
+   
+ 
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
