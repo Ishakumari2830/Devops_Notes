@@ -1,4 +1,18 @@
 1st lec:
+
+| Feature                       | **nano**                      | **vim**                             |
+| ----------------------------- | ----------------------------- | ----------------------------------- |
+| **Difficulty Level**          | Very easy (beginner-friendly) | Harder (steeper learning curve)     |
+| **Mode-based?**               | ❌ No modes                    | ✔ Yes (Normal, Insert, Visual)      |
+| **Usage Type**                | Simple text editing           | Powerful text editing & scripting   |
+| **Commands shown on screen?** | ✔ Yes, at the bottom          | ❌ No, you must know commands        |
+| **Installation**              | Usually pre-installed         | Usually pre-installed               |
+| **Exit & Save**               | Ctrl + X to exit, then Y/N    | :w to save, :q to quit (or :wq)     |
+| **Best For**                  | Quick edits for beginners     | Advanced programmers & DevOps       |
+| **Search/Replace**            | Basic                         | Very powerful                       |
+| **Macros/Scripting**          | ❌ None                        | ✔ Yes, very powerful                |
+| **Speed**                     | Slower for large edits        | Very fast (designed for efficiency) |
+
 what is devOps ?
 why devOps ?
 
@@ -2205,36 +2219,5689 @@ lec : 23
 Everything about Terraform :
 ================
 
+Terraform <-> Terraform provider  <--> target API 
+
+  Manage any Infrastructure.
+  track your Infrastructure.
+  automate changes
+  standarize configuration
+  collaborate.
+
+🔗 Terraform <-> Terraform Provider <-> Target API
+✅ Terraform
+
+Terraform is an IaC (Infrastructure as Code) tool that lets you define your infrastructure using .tf files.
+
+You write configuration like:
+
+resource "aws_instance" "web" {
+  ami = "ami-123"
+  instance_type = "t2.micro"
+}
 
 
+Terraform itself cannot talk to AWS/Azure/GCP directly.
+
+🔌 Terraform Provider
+
+A provider is a plugin that Terraform uses to interact with any platform.
+
+Examples:
+
+AWS provider
+
+Azure provider
+
+Kubernetes provider
+
+GitHub provider
+
+Docker provider
+
+The provider knows:
+
+how to authenticate
+
+how to send API requests
+
+how resources (VMs, buckets, load balancers, etc.) should be created/updated/deleted
+
+Providers convert your .tf code into API calls.
+
+🌐 Target API
+
+This is the actual API of the cloud or tool you are interacting with.
+
+Examples:
+
+AWS REST API
+
+Kubernetes API server
+
+Azure ARM API
+
+Docker daemon API
+
+GitHub REST API
+
+The provider sends API calls like:
+
+"Create EC2 instance"
+
+"Delete S3 bucket"
+
+"Update Kubernetes deployment"
+
+"Create database"
+
+🔁 How They Work Together
+Terraform (.tf code)
+        |
+        ↓
+Terraform Provider (AWS/Azure/K8s plugin)
+        |
+        ↓
+Target API (cloud/platform)
+
+✔ Terraform plans and decides what to change
+✔ Provider executes changes
+✔ Target API creates/updates/deletes infrastructure
+🎯 What Terraform Helps You Do
+1️⃣ Manage any infrastructure
+
+Any cloud or tool with an API can be managed:
+
+AWS, GCP, Azure
+
+Kubernetes clusters
+
+VMware
+
+GitHub repositories
+
+Docker containers
+
+2️⃣ Track your infrastructure
+
+Terraform keeps a state file that stores:
+
+what exists
+
+resource IDs
+
+relationships
+
+This lets Terraform know:
+
+what to create
+
+what to destroy
+
+what to update
+
+3️⃣ Automate changes
+
+Change code → run terraform apply → Terraform automatically updates the infrastructure.
+
+No manual clicking on cloud console.
+
+4️⃣ Standardize configuration
+
+Everything is written as code:
+
+repeatable
+
+predictable
+
+version-controlled
+
+same results every time
+
+Perfect for large teams.
+
+5️⃣ Collaborate
+
+Because Terraform code lives in Git:
+
+multiple devs can work together
+
+review infra changes with pull requests
+
+share modules
+
+maintain consistency across environments (dev, test, prod)
+
+📝 Summary in One Line
+
+Terraform converts your infrastructure code into real resources using providers that talk to cloud APIs.
+  follow : terraform HashiCOrp aws documentation
+terraform lifecycle :
+  write : define infrastructure in configuration file
+  plan : review the changes terraform will make to your infrastructure.
+  apply : terraform provisions your infrastructure and update the state file.
 
 
-        
-       
+  Install terrform :
+    sudo apt-get update && sudo apt-get install -y gnupg software-properties-common   -> ubuntu
 
-
-
-
-
-
-
-
-          
-
-   
+basic four commands :
+  terraform init -> initialize terraform
  
+  terraform plan -> dry run
+  terraform apply
+  terraform destroy   
+
+  ls :
+  README.md   aws images 
+  cd aws 
+  ls
+  cd local_state
+  ls 
+  main.tf
+
+  terraform init 
+
+  Intializing....
+
+
+  nano main.tf
+
+  -------------write command to run ------------------
+
+  terraform {
+    required_providers {
+      //static 
+      aws = {
+        source  = "hashicorp/aws"
+        version = "~> 4.16"
+      }
+    }
+    required_version = ">= 1.2.0"
+  }
+  //not mandatory 
+  provider "aws"{
+    region = "us-east-1"
+  }
+
+
+//these things you will get from hashicorp terraform documentation.
+                           
+  resource "aws_instance" "app_server" {
+    ami           = "ami-0fb653ca2d3203ac7"
+    instance_type = "t3.micro"
+  
+
+  tags = {
+    Name = "terraform Demo"
+  }
+ }
+
+
+
+terraform plan 
+
+to authenticate any cloud provider with terraform ,, we  need to first configure with that service .like for AWS , congifure its aws cli first 
+
+aws s3 ls : if this will work then terrafirma lso work , to do this :
+
+>aws configure
+ask for access key id and sevret key id 
+
+
+output.tf :
+what are the ouptut that terraform has to give you so that any user who is not using aws but by jenkins pipeline ,can login to it(ec2 instance) 
+k-v pair , public key , private key .
+
+output "api_gw_invoke_url" {
+  description = "this url is used to invoke the lambda through the api gateway.
+  value = ${aws_api_gateway_deployment.example.invoke_url}
+}
+
+variables.tf
+
+variable "aws_region" {
+  description = "AWS region to launch servers."
+  default     = "us-east-1"
+}
+
+variable "function_s3_bucket" {
+  description = "S3 bucket used to store function code."
+  default     = "terraform-example-functions"
+}
+
+variable " function_timeout" {
+  description = "Amount of time the lambda function can run in seconds."
+  default     = 3
+}
+
+terraform.tfstate --> track the infrastructure changes(everything that i created)
+
+since state file is accessible to everyone and as it has some sensitive information , it should be kept in secure place.
+  you should never store the state file remotely. not your local machine.
+  it is not good idea to store the state file in source control.
+ Isolate and organize the state file to reduce blast radius
+  do not manipulate the state file.
+  
+  store tf file in any version control system
+  store statefile in s3 bucket(remote backend) and integrate with locking sys whihc is dynamo db
+  terraform init -backend-config="bucket=terraform-state" -backend-config="key=terraform.tfstate" -backend-config="region=us-east-1"
+  dynamo db : lock the statefile (help in //concurrency issues)
+
+
+  Problem with terrform:
+    state file is single source of truth 
+    manual changes to the cloud provider cannot be idnetified and auto corrected
+    not a gitOps friendly tool , dont play with flux and argoCD
+    can become very difficult and complex to manage
+    trying to positon as a configuration management tool as well.
+
+  
+lec : 24 
+================
+CI /CD 
+
+what is CI /CD 
+CI /CD two steps :
+  continous Integration
+  continous Delivery
+
+some of standard steps :
+   unit testing 
+   static code analysis 
+   code quality /vulnerabitlity
+   automation testing
+   reporting
+   deployment 
+
+
+  
+
+ 🚀 CI/CD Basic Steps Explained in Very Simple Words
+✅ 1. Unit Testing
+
+What it means:
+Small tests that check if each function or module in your code works correctly.
+
+Example:
+You write a function add(2,3) → Unit test checks if it returns 5.
+
+Why CI/CD uses it:
+To make sure new code does not break old working code.
+
+🧪 2. Static Code Analysis
+
+What it means:
+Tools scan your code without running it.
+
+They check for:
+
+Bad coding style
+
+Security issues
+
+Bugs
+
+Violations of coding standards
+
+Example tools: SonarQube, Checkstyle, PMD.
+
+Why CI/CD uses it:
+To catch mistakes early before code is executed.
+
+🔐 3. Code Quality / Vulnerability Scan
+
+What it means:
+Checks if the code is:
+
+Well written
+
+Secure
+
+Not vulnerable to attacks
+
+Checks for:
+SQL injection, hard-coded passwords, weak code patterns, etc.
+
+Example tools: SonarQube, Snyk, OWASP tools.
+
+Why CI/CD uses it:
+To make sure the code is safe and high quality.
+
+🤖 4. Automation Testing
+
+What it means:
+Tests the whole application automatically.
+
+Types:
+
+API tests
+
+UI tests
+
+Integration tests
+
+Why CI/CD uses it:
+To ensure the application works end-to-end after new changes.
+
+📊 5. Reporting
+
+What it means:
+CI/CD tools generate reports for:
+
+Passed/failed tests
+
+Code coverage
+
+Bugs
+
+Vulnerabilities
+
+Why CI/CD uses it:
+So developers know what went wrong instantly.
+
+🚢 6. Deployment
+
+What it means:
+Automatically moving the application to:
+
+Dev environment
+
+Test environment
+
+Production
+
+Like:
+"Build is ready → send it automatically to the server".
+
+Why CI/CD uses it:
+So developers don’t need to deploy manually every time.
+
+🎯 Summary (1 line each)
+Step	Simple Meaning
+Unit Testing	Check small functions work properly.
+Static Code Analysis	Scan code for errors without running it.
+Code Quality / Vulnerability	Ensure code is clean and secure.
+Automation Testing	Test entire app automatically.
+Reporting	Show results of tests and scans.
+Deployment	Automatically release the app to servers.
+
+CI/CD tools -> Jenkins acts as pipeline which will orchestrate or automate lots of tools 
+              maven /junit /jacoco
+              sonar (static code tesing)
+              ALM(for reporting)
+              k8s /docker /ec2
+
+         Jenkins can also promote your application to diff stages :
+             dev env 
+             staging env 
+             production
+  
+
+
+  to deploy 1000 service(microservices) :
+     you download jenkins in your laptop , now you keep adding machines(instances) to it.
+
+     compute : (RAM + CPU + haedware)
+     to keep adding compute to jenkins , system become very costly as well as huge 
+
+     so look for some set up which can scale up and scale down automatically.
+     github action is another way of doing ci /cd just like jenkins.
+
+    How kubernetes is handling everything like code change and not wasting vm
+
+     github action will also have some set up like jenkins but it will be on cloud and will be free.
+
+     Think of GitHub Actions as a robot that automatically does tasks for you whenever something happens in your GitHub repo.
+
+In CI/CD, it acts like the system that:
+
+✔ Builds your code
+✔ Tests your code
+✔ Analyses your code
+✔ Deploys your code
+
+All automatically.
+
+🧩 How GitHub Actions Works in CI/CD
+
+GitHub Actions runs based on three core things:
+
+1️⃣ Trigger (When to Start the Pipeline)
+
+This decides when your CI/CD pipeline runs.
+
+Examples:
+
+When code is pushed
+
+When a pull request is created
+
+On a schedule (every night)
+
+In pipeline terms:
+👉 “Start the CI/CD process now.”
+
+2️⃣ Jobs (What Tasks to Do)
+
+A job is a stage in your CI/CD pipeline.
+
+Examples of jobs:
+
+Build job
+
+Test job (unit tests)
+
+Code quality job
+
+Deployment job
+
+In pipeline terms:
+👉 “Stage 1: Build → Stage 2: Test → Stage 3: Deploy”
+
+3️⃣ Steps (How to Do Each Task)
+
+Each job has steps.
+
+Example steps inside a Test job:
+
+Install Java
+
+Fetch dependencies
+
+Run mvn test
+
+Generate report
+
+In pipeline terms:
+👉 Small tasks inside each stage.
+
+🏗 CI/CD Pipeline Flow Inside GitHub Actions
+
+Here is how a typical pipeline looks:
+
+name: CI/CD Pipeline
+
+on: push         # 1. Trigger
+
+jobs:
+  build:         # 2. Job 1
+    steps:       # 3. Steps
+      - checkout
+      - build code
+
+  test:          # 2. Job 2
+    steps:
+      - run unit tests
+
+  deploy:        # 2. Job 3
+    steps:
+      - deploy to server
+
+🔁 How GitHub Actions Matches All CI/CD Stages
+CI/CD Stage	What GitHub Actions Does
+Source Code Management	Detects code changes from GitHub
+Build	Compile code using workflows
+Unit Testing	Runs npm test, mvn test, JUnit, etc
+Static Code Analysis	Runs SonarQube, ESLint, Checkstyle
+Automation Testing	Runs Selenium, Cypress, API tests
+Reporting	Shows pass/fail, artifacts, coverage results
+Deployment	Deploys to AWS, Azure, Firebase, Docker, servers
+🎯 In Simple Words
+GitHub Actions = Automated worker that runs all CI/CD steps for you.
+
+Developer pushes code → GitHub Actions starts
+
+It builds the app
+
+It tests the app
+
+It scans for vulnerabilities
+
+It deploys automatically
+
+You don’t need to manually run anything.
+
+🧠 Ultra-Simple Analogy
+
+Imagine you are in a kitchen cooking:
+
+You chop vegetables → GitHub notices
+
+A robot starts cooking automatically
+
+Robot checks food quality
+
+Robot packs the food
+
+Robot delivers the food
+
+You only sliced the vegetables (pushed code), and everything else is automated.
+
+
+//practical implementation of Jenkins 
+ install jenkins , configure docker as slave(agent) , set up cicd , deploy application to k8s etc..
+
+ec2 instance : name -> jenkins
+  sudo apt update
+  sudo apt install openjdk-11-jre
+
+  java -version
+
+  //install jenkins(jenkins official documentation) 
+  curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key |
+  sudo tee \ 
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+  echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+sudo apt-get update
+sudo apt-get install jenkins
+
+Bydefault ec2 instance will not accept the traffic from external world(Inbound traffic rule is blocked by default).
+
+ ps -ef | grep jenkins : will tell port no on which jenkin will run : 8080.
+
+ security -> inbound(edit) -> add : custom tcp : port 8080 -> allow
+
+  when you on chrome : with pub ip address and port numebr , open it , you will get the jenkins ui. with password :
+  sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+  : you will get the password
+
+  in UI : 
+    select install suggested plugins
+
+    create first admin user 
+     username :  admin
+     password : admin
+     confirm password : admin
+     full name : devops
+     emial :
+     url 
+
+     jenkins is ready
+
+     Now it is not possible to run everything on one jenkins server not good for load niether performance so we create jenkins master and jenkins worker nodes.
+
+     this is not advisable to work now a days so instead of this 
+     using jenkins with docker as agent.
+
+     docker container (very light weight) 
+       sudo apt install docker.io
+
+to grant access to docker demon :
+   grant jenkins user and ubuntu user permisiion to docker demon 
+     sudo su -  -> switching to root user
+     usermod -aG docker jenkins  -> grant jenkins user permission
+     usermod -aG docker ubuntu
+     systemctl restart docker
+
+
+switch user :
+   su - jenkins  -> switching to jenkins user
+   //to ensure docker is properly working : 
+      docker run hello-world
+
+  
+//now restatrt your jenkins url in uI :
+   just after url : /restart
+
+   login to jenkin :
+
+   Install docker pipeline plugin in jenkins :
+    login to jenkin :
+   dashboaed: go to manage jenkin -> plugins -> search -> docker pipeline plugin -> click install-> restart jenkin after plugin is installed.
+
+ click on new item :
+    where you will see diff kind of jobs :
+    free style job , maven job , docker job , pipeline job,multi configuration project.
+       
+esrlier only free style job was available , now you can create pipeline job or many 
+although freestyle is easist , no need to write any code , just the checkbox . but the
+biggest drawback of free style job  is it is not declarative approch , can't share with the team members.
+
+to overcome from this approch , jenkins comes with pipeline approch.
+the biggest advantage of pipeline is : 
+  you can write both declarative and  scripted pipeline.
+  and all the script ,you can store in your github repo.
+
+create one folder : my-first-pipeline   in github.
+
+pipeline {
+  agent {
+    docker {
+      image 'maven:3.8.1-adoptopenjdk-11'
+    }
+  }
+  stages {
+    stage('Test') {
+      steps {
+        sh 'mvn --version'
+      }
     
+  }
+
+  }
+}
+
+pipeline syntax : code generator
+ eg : i dont know the syntax for checkingout the code from github . then you can check from pipeline sysnatx : 
+ step : 
+   git : Git 
+   url : 
+
+
+Note : when there is req , docker create a container and as soon as work is done , container got deleted as it is of no use.
+
+Multi stage - multi agent :
+  suppose i have 3 tier application :
+  1. frontend
+  2. backend
+  3. database
+
+  database related ci/cd has to be run on vm that has centos
+  whereas frontend and backend ci/cd has to be run on vm that has ubuntu  ot has java installed,or in backend oracle installed . 
+  how to handle this ?
+   if you use worker node ,then this is not right approach.
+
+ argoCD :
+
+ First, very short answer
+
+Argo CD is NOT inside Jenkins.
+Argo CD is a separate tool used for deployment, while Jenkins is mainly for build + test.
+
+They are often used together.
+
+Simple roles (think like a pipeline)
+🔹 Jenkins = Builder
+
+Pulls code from Git
+
+Runs tests
+
+Builds application (JAR, Docker image, etc.)
+
+Pushes image or manifests to Git / registry
+
+🔹 Argo CD = Deployer
+
+Takes already built code
+
+Deploys it to Kubernetes
+
+Keeps production exactly same as Git (auto-sync)
+
+What is Argo CD in ONE LINE
+
+Argo CD is a GitOps-based continuous deployment tool for Kubernetes.
+
+Meaning:
+
+Git is the single source of truth
+
+Whatever is in Git → must run in Kubernetes
+
+Why Argo CD is needed when we already have Jenkins?
+Jenkins problem
+
+Jenkins pushes deployment commands
+
+Needs cluster access
+
+Risky if Jenkins is compromised
+
+Hard to rollback
+
+Argo CD solution
+
+Argo CD pulls from Git
+
+No need to give Jenkins cluster access
+
+Easy rollback
+
+Kubernetes-native
+
+Jenkins + Argo CD flow (VERY BASIC)
+Developer → Git Push
+     ↓
+Jenkins
+ - Build app
+ - Run tests
+ - Create Docker image
+ - Update Kubernetes YAML in Git
+     ↓
+Git (deployment repo)
+     ↓
+Argo CD
+ - Detects Git change
+ - Deploys to Kubernetes
+ - Keeps app in sync
+
+
+👉 Jenkins never touches Kubernetes directly
+👉 Argo CD continuously watches Git
+
+Real-life analogy 🧠
+
+Jenkins = Chef cooking food 🍳
+
+Git = Recipe book 📖
+
+Argo CD = Restaurant manager 👨‍💼
+→ ensures food is made exactly as recipe
+
+What Argo CD actually does
+
+Reads Kubernetes YAML / Helm charts from Git
+
+Deploys them to Kubernetes
+
+Shows live app status in UI
+
+Auto-heals if someone changes cluster manually
+
+Rollback by Git revert
+
+| Feature           | Jenkins         | Argo CD           |
+| ----------------- | --------------- | ----------------- |
+| Purpose           | CI (Build/Test) | CD (Deploy)       |
+| Model             | Push-based      | Pull-based        |
+| Kubernetes-native | ❌               | ✅                 |
+| GitOps            | ❌               | ✅                 |
+| Rollback          | Manual          | Easy (Git revert) |
+
+question :
+  CI / CD process: 
+     
+
+Github Actions :
+=========================
+
+yet another CI/CD solution : 
+   compare to Jenkins , they do similar task , but github action's primarly focused on only github just like gitlab.
+
+go to your root - pparent directory of your repo
+then create  .github/workflows folder
+
+create a file called : .github/workflows/main.yml
+can have multiple file(pipeline) :
+ first-actions.yaml
+
+then you can write the code in it , but you have to use yaml syntax :
+
+let say first create one file: 
+
+    .py file  In folder actions /src/
+
+    def add(a,b): 
+      return a+b
+    
+    def test_add():
+      assert add(1,2) == 3
+      assert add(1,-1) == 0
+
+   commit changes : 
+    root directory 
+      will write something in yellow ( you can check in detail) for that write in the first-actions.yml file
+
+
+      name : My first github actions
+
+      on : [push]
+
+      jobs:
+        build :
+         runs-on : ubuntu-latest
+
+         strategy :
+           matrix :
+             python-version : [3.7,3.8,3.9]
+          
+         steps:
+          - uses : actions/checkout@v2
+          - name : Set up Python 
+            uses : actions/setup-python@v2
+            with :
+              python-version : ${{ matrix.python-version }}
+          - name : Install dependencies
+            run : |
+              python -m pip install --upgrade pip
+              pip install pytest
+          - name : Run tests
+            run : |
+              cd src
+              python -m pytest addition.py 
+        
+🔹 What is GitHub Actions?
+
+GitHub Actions is a CI/CD tool built into GitHub.
+
+It helps you automate tasks when something happens in your GitHub repository.
+
+In simple words:
+
+“When I push code / create a pull request, automatically run tests, build the app, or deploy it.”
+
+🔁 Example
+
+When you:
+
+push code to GitHub
+➡ GitHub Actions can:
+
+run unit tests
+
+check code quality
+
+build the app
+
+deploy it
+
+All automatically.
+
+🧠 How GitHub Actions works (very basic)
+
+You write a workflow file in:
+
+.github/workflows/ci.yml
+
+
+This file defines:
+
+When to run (push, PR, etc.)
+
+What to run (tests, build, deploy)
+
+GitHub provides runners (machines) to execute it
+
+✅ Key Points
+
+No extra server needed
+
+Fully integrated with GitHub
+
+Uses YAML files
+
+Easy to start
+
+🔹 What is Jenkins?
+
+Jenkins is a standalone CI/CD tool.
+
+You must:
+
+Install Jenkins
+
+Maintain server
+
+Configure jobs manually
+
+In simple words:
+
+“Jenkins is a tool that watches your code repository and runs jobs like build, test, deploy.”
+
+🧠 How Jenkins works
+
+You install Jenkins on a server
+
+Create a pipeline (UI or Jenkinsfile)
+
+Connect Jenkins with GitHub/GitLab/Bitbucket
+
+Jenkins runs jobs on its agents (nodes)
+
+🔥 GitHub Actions vs Jenkins (Simple Comparison)
+Feature	GitHub Actions	Jenkins
+Tool type	Built-in GitHub CI/CD	External CI/CD tool
+Setup	Very easy	Complex
+Server required	❌ No	✅ Yes
+Configuration	YAML file	Jenkinsfile / UI
+Maintenance	GitHub handles	You handle
+Best for	Small–medium projects	Large enterprise projects
+Plugins	Limited	Very large plugin ecosystem
+🧩 Interview One-Line Difference
+
+GitHub Actions is GitHub’s built-in CI/CD tool, while Jenkins is a separate, self-hosted CI/CD server that works with any repository.
+
+🧠 When to use what?
+Use GitHub Actions when:
+
+Your code is on GitHub
+
+You want quick setup
+
+You don’t want to manage servers
+
+Use Jenkins when:
+
+Enterprise-level customization is needed
+
+You use multiple repos/tools
+
+You need heavy plugins and control
+
+
+lec : 26
+==================
+
+jenkins : cI /cd interview questions 
+=======================
+
+
+Q: Can you explain the CICD process in your current project ? or Can you talk about any CICD process that you have implemented ?
+
+A: In the current project we use the following tools orchestrated with Jenkins to achieve CICD.
+   - Maven, Sonar, AppScan, ArgoCD, and Kubernetes
+   
+   Coming to the implementation, the entire process takes place in 8 steps
+    
+    1. Code Commit: Developers commit code changes to a Git repository hosted on GitHub.
+    2. Jenkins Build: Jenkins is triggered to build the code using Maven. Maven builds the code and runs unit tests.
+    3. Code Analysis: Sonar is used to perform static code analysis to identify any code quality issues, security vulnerabilities, and bugs.
+    4. Security Scan: AppScan is used to perform a security scan on the application to identify any security vulnerabilities.
+    5. Deploy to Dev Environment: If the build and scans pass, Jenkins deploys the code to a development environment managed by Kubernetes.
+    6. Continuous Deployment: ArgoCD is used to manage continuous deployment. ArgoCD watches the Git repository and automatically deploys new changes to the development environment as soon as they are committed.
+    7. Promote to Production: When the code is ready for production, it is manually promoted using ArgoCD to the production environment.
+    8. Monitoring: The application is monitored for performance and availability using Kubernetes tools and other monitoring tools.
+   
+
+Q: What are the different ways to trigger jenkins pipelines ?
+
+A: This can be done in multiple ways,
+   To briefly explain about the different options,
+   ```
+     - Poll SCM: Jenkins can periodically check the repository for changes and automatically build if changes are detected. 
+                 This can be configured in the "Build Triggers" section of a job.
+                 
+     - Build Triggers: Jenkins can be configured to use the Git plugin, which allows you to specify a Git repository and branch to build. 
+                 The plugin can be configured to automatically build when changes are pushed to the repository.
+                 
+     - Webhooks: A webhook can be created in GitHub to notify Jenkins when changes are pushed to the repository. 
+                 Jenkins can then automatically build the updated code. This can be set up in the "Build Triggers" section of a job and in the GitHub repository settings.
+   ```
+Q: How to backup Jenkins ?
+
+A: Backing up Jenkins is a very easy process, there are multiple default and configured files and folders in Jenkins that you might want to backup.
+```  
+  - Configuration: The `~/.jenkins` folder. You can use a tool like rsync to backup the entire directory to another location.
+  
+    - Plugins: Backup the plugins installed in Jenkins by copying the plugins directory located in JENKINS_HOME/plugins to another location.
+    
+    - Jobs: Backup the Jenkins jobs by copying the jobs directory located in JENKINS_HOME/jobs to another location.
+    
+    - User Content: If you have added any custom content, such as build artifacts, scripts, or job configurations, to the Jenkins environment, make sure to backup those as well.
+    
+    - Database Backup: If you are using a database to store information such as build results, you will need to backup the database separately. This typically involves using a database backup tool, such as mysqldump for MySQL, to export the data to another location.
+```
+One can schedule the backups to occur regularly, such as daily or weekly, to ensure that you always have a recent copy of your Jenkins environment available. You can use tools such as cron or Windows Task Scheduler to automate the backup process.
+
+Q: How do you store/secure/handle secrets in Jenkins ?
+
+A: Again, there are multiple ways to achieve this, 
+   Let me give you a brief explanation of all the posible options.
+```  
+   - Credentials Plugin: Jenkins provides a credentials plugin that can be used to store secrets such as passwords, API keys, and certificates. The secrets are encrypted and stored securely within Jenkins, and can be easily retrieved in build scripts or used in other plugins.
+   
+   - Environment Variables: Secrets can be stored as environment variables in Jenkins and referenced in build scripts. However, this method is less secure because environment variables are visible in the build logs.
+   
+   - Hashicorp Vault: Jenkins can be integrated with Hashicorp Vault, which is a secure secrets management tool. Vault can be used to store and manage sensitive information, and Jenkins can retrieve the secrets as needed for builds.
+   
+   - Third-party Secret Management Tools: Jenkins can also be integrated with third-party secret management tools such as AWS Secrets Manager, Google Cloud Key Management Service, and Azure Key Vault.
+```
+
+Q: What is latest version of Jenkins or which version of Jenkins are you using ?
+
+A: This is a very simple question interviewers ask to understand if you are actually using Jenkins day-to-day, so always be prepared for this.
+
+Q: What is shared modules in Jenkins ?
+
+A: Shared modules in Jenkins refer to a collection of reusable code and resources that can be shared across multiple Jenkins jobs. This allows for easier maintenance, reduced duplication, and improved consistency across multiple build processes.
+   For example, shared modules can be used in cases like:
+```
+        - Libraries: Custom Java libraries, shell scripts, and other resources that can be reused across multiple jobs.
+        
+        - Jenkinsfile: A shared Jenkinsfile can be used to define the build process for multiple jobs, reducing duplication and making it easier to manage the build process for multiple projects.
+        
+        - Plugins: Common plugins can be installed once as a shared module and reused across multiple jobs, reducing the overhead of managing plugins on individual jobs.
+        
+        - Global Variables: Shared global variables can be defined and used across multiple jobs, making it easier to manage common build parameters such as version numbers, artifact repositories, and environment variables.
+```
+
+Q: can you use Jenkins to build applications with multiple programming languages using different agents in different stages ?
+
+A: Yes, Jenkins can be used to build applications with multiple programming languages by using different build agents in different stages of the build process.
+
+Jenkins supports multiple build agents, which can be used to run build jobs on different platforms and with different configurations. By using different agents in different stages of the build process, you can build applications with multiple programming languages and ensure that the appropriate tools and libraries are available for each language.
+
+For example, you can use one agent for compiling Java code and another agent for building a Node.js application. The agents can be configured to use different operating systems, different versions of programming languages, and different libraries and tools.
+
+Jenkins also provides a wide range of plugins that can be used to support multiple programming languages and build tools, making it easy to integrate different parts of the build process and manage the dependencies required for each stage.
+
+Overall, Jenkins is a flexible and powerful tool that can be used to build applications with multiple programming languages and support different stages of the build process.
+
+Q: How to setup auto-scaling group for Jenkins in AWS ?
+
+A: Here is a high-level overview of how to set up an autoscaling group for Jenkins in Amazon Web Services (AWS):
+```
+    - Launch EC2 instances: Create an Amazon Elastic Compute Cloud (EC2) instance with the desired configuration and install Jenkins on it. This instance will be used as the base image for the autoscaling group.
+    
+    - Create Launch Configuration: Create a launch configuration in AWS Auto Scaling that specifies the EC2 instance type, the base image (created in step 1), and any additional configuration settings such as storage, security groups, and key pairs.
+    
+    - Create Autoscaling Group: Create an autoscaling group in AWS Auto Scaling and specify the launch configuration created in step 2. Also, specify the desired number of instances, the minimum number of instances, and the maximum number of instances for the autoscaling group.
+    
+    - Configure Scaling Policy: Configure a scaling policy for the autoscaling group to determine when new instances should be added or removed from the group. This can be based on the average CPU utilization of the instances or other performance metrics.
+    
+    - Load Balancer: Create a load balancer in Amazon Elastic Load Balancer (ELB) and configure it to forward traffic to the autoscaling group.
+    
+    - Connect to Jenkins: Connect to the Jenkins instance using the load balancer endpoint or the public IP address of one of the instances in the autoscaling group.
+    
+    - Monitoring: Monitor the instances in the autoscaling group using Amazon CloudWatch to ensure that they are healthy and that the autoscaling policy is functioning as expected.
+
+ By using an autoscaling group for Jenkins, you can ensure that you have the appropriate number of instances available to handle the load on your build processes, and that new instances can be added or removed automatically as needed. This helps to ensure the reliability and scalability of your Jenkins environment.
+```
+
+Q: How to add a new worker node in Jenkins ?
+
+A: Log into the Jenkins master and navigate to Manage Jenkins > Manage Nodes > New Node. Enter a name for the new node and select Permanent Agent. Configure SSH and click on Launch.
+
+Q: How to add a new plugin in Jenkins ?
+
+A: Using the CLI, 
+   `java -jar jenkins-cli.jar install-plugin <PLUGIN_NAME>`
+  
+  Using the UI,
+
+   1. Click on the "Manage Jenkins" link in the left-side menu.
+   2. Click on the "Manage Plugins" link.
+
+Q: What is JNLP and why is it used in Jenkins ?
+
+A: In Jenkins, JNLP is used to allow agents (also known as "slave nodes") to be launched and managed remotely by the Jenkins master instance. This allows Jenkins to distribute build tasks to multiple agents, providing scalability and improving performance.
+
+   When a Jenkins agent is launched using JNLP, it connects to the Jenkins master and receives build tasks, which it then executes. The results of the build are then sent back to the master and displayed in the Jenkins user interface.
+
+Q: What are some of the common plugins that you use in Jenkins ?
+
+A: Be prepared for answer, you need to have atleast 3-4 on top of your head, so that interview feels you use jenkins on a day-to-day basis.
+
+
+
+Project Management tools for devops (lec : 29)
+==========================================
+
+AGILE Methodology : 
+   Agile Methodology is a way of developing software step-by-step, with continuous feedback, instead of building everything at once.
+
+👉 Simple meaning:
+Build small → get feedback → improve → repeat
+
+🧠 Why Agile was Introduced
+
+Earlier method (Waterfall) had problems:
+
+Everything planned at start
+
+Changes were difficult
+
+Client feedback came very late
+
+✅ Agile solves this by being flexible and fast
+
+🔁 How Agile Works (Simple Flow)
+
+1️⃣ Divide work into small parts
+2️⃣ Work in short cycles called Sprints (1–2 weeks)
+3️⃣ Deliver working software after each sprint
+4️⃣ Take feedback and improve
+
+📦 Key Agile Concepts (Very Important)
+1️⃣ Sprint
+
+Short development cycle (1–2 weeks)
+
+Each sprint delivers working features
+
+2️⃣ Product Backlog
+
+List of all features & tasks
+
+Created by Product Owner
+
+Example:
+
+Login feature
+
+Payment module
+
+Profile page
+
+3️⃣ Sprint Backlog
+
+Tasks selected for current sprint
+
+4️⃣ Daily Stand-up (Daily Scrum)
+
+Short meeting (15 min):
+
+What did I do yesterday?
+
+What will I do today?
+
+Any blockers?
+
+5️⃣ Increment
+
+Working software delivered at end of sprint
+
+👥 Agile Roles
+🧑‍💼 Product Owner
+
+Decides what to build
+
+Prioritizes backlog
+
+🧑‍🏫 Scrum Master
+
+Ensures Agile rules are followed
+
+Removes blockers
+
+👨‍💻 Development Team
+
+Developers + testers
+
+Build the product
+
+🧩 Agile Frameworks
+
+Agile is a methodology, frameworks implement it:
+
+Framework	Usage
+Scrum	Most popular
+Kanban	Continuous flow
+XP (Extreme Programming)	Code quality
+SAFe	Large organizations
+
+👉 Scrum is used in most companies
+
+📜 Agile Manifesto (Easy Language)
+
+Agile values:
+
+👥 People over tools
+
+🧑‍💻 Working software over documents
+
+🤝 Customer collaboration over contracts
+
+🔄 Responding to change over fixed plans
+
+🆚 Agile vs Waterfall
+Agile	Waterfall
+Flexible	Rigid
+Frequent releases	Single release
+Continuous feedback	Late feedback
+Change-friendly	Change costly
+🎯 Real-Life Example
+
+📱 Mobile App Development:
+
+Sprint 1 → Login
+
+Sprint 2 → Profile
+
+Sprint 3 → Chat
+
+Sprint 4 → Payment
+
+Client checks after every sprint ✅
+
+
+Jira :
+==================
+Jira is used for tracking the work (project)
+
+JIRA is a project management and issue-tracking tool mainly used in Agile (Scrum/Kanban) teams to track work using tickets.
+
+Think of JIRA as a task tracker with unique ticket IDs 🎫
+
+🧾 What is a JIRA Ticket?
+
+A JIRA ticket (also called issue) is a single unit of work.
+
+Each ticket has a unique Ticket ID.
+
+📌 Ticket ID Format
+PROJECTKEY-Number
+
+✅ Example
+JOB-101
+
+
+JOB → Project Key
+
+101 → Auto-generated issue number
+
+🔖 Types of JIRA Tickets (Very Important)
+1️⃣ Epic
+
+Large feature
+
+Contains many stories
+
+📌 Example:
+
+JOB-1 → User Management (Epic)
+
+2️⃣ Story
+
+User requirement
+
+Written from user perspective
+
+📌 Example:
+
+JOB-12 → As a user, I want to login
+
+3️⃣ Task
+
+Technical or general work
+
+📌 Example:
+
+JOB-15 → Create login UI
+
+4️⃣ Bug
+
+Defect in application
+
+📌 Example:
+
+JOB-22 → Login button not working
+
+5️⃣ Sub-task
+
+Smaller part of a story/task
+
+📌 Example:
+
+JOB-23 → Validate email field
+
+🔁 JIRA Ticket Lifecycle (Status Flow)
+
+Example flow:
+
+To Do → In Progress → Code Review → Testing → Done
+
+📌 Example with Ticket ID
+JOB-12 (Login Feature)
+Status: In Progress
+
+🧠 What a JIRA Ticket Contains
+
+For ticket JOB-22 (Bug):
+
+Summary: Login button not clickable
+
+Description: Button not responding on Chrome
+
+Type: Bug
+
+Priority: High
+
+Assignee: Isha Kumari
+
+Reporter: Tester
+
+Status: To Do
+
+Sprint: Sprint 5
+
+🏃 JIRA in Agile (Sprint Example)
+Sprint Planning
+
+Product Owner adds tickets to Sprint Backlog
+
+Example:
+
+JOB-12
+JOB-15
+JOB-18
+
+Daily Standup
+
+You say:
+
+“I’m working on JOB-12, currently in progress, no blockers.”
+
+After Completion
+
+Move ticket to Done
+
+Ticket is closed after testing
+
+🔗 Real Project Example
+Epic
+ECOM-1 → Authentication Module
+
+Stories under Epic
+ECOM-10 → Login
+ECOM-11 → Signup
+
+Tasks & Bugs
+ECOM-15 → Create login API
+ECOM-18 → Password validation bug
+
+🎯 Interview Answer (Perfect & Short)
+
+JIRA is an Agile project management tool used to track work using tickets. Each ticket has a unique ID like PROJ-123, which helps teams track stories, tasks, and bugs through their lifecycle.
+
+💡 Bonus Tip
+
+Always mention ticket ID in:
+
+Git commit message
+
+JOB-12: Fixed login validation
+
+
+Confluence/sharepoint : Knowledge sharing platform 
+
+Confluence is a documentation and knowledge-sharing tool by Atlassian, used by teams to write, store, and collaborate on project documents.
+
+👉 Simple meaning:
+Confluence = company notebook / wiki 📘
+
+It is usually used along with JIRA.
+
+🧠 Why Confluence is Used
+
+Confluence helps teams:
+
+Write project documentation
+
+Maintain Agile & sprint docs
+
+Share knowledge in one place
+
+Avoid scattered docs (Word, WhatsApp, emails)
+
+🔗 Confluence + JIRA (Very Important)
+
+JIRA → tracks work (tickets)
+
+Confluence → explains work (documents)
+
+👉 They are tightly integrated.
+
+📄 What You Create in Confluence
+
+Everything is stored as Pages.
+
+Common Confluence Pages:
+1️⃣ Project Documentation
+
+Architecture overview
+
+Tech stack
+
+API details
+
+2️⃣ Agile / Scrum Docs
+
+Sprint plan
+
+Sprint retrospective
+
+Release notes
+
+3️⃣ Meeting Notes
+
+Daily stand-up notes
+
+Client meetings
+
+Decisions taken
+
+4️⃣ Knowledge Base
+
+How to deploy app
+
+How to run Jenkins pipeline
+
+Common production issues
+
+🧾 Example (Real-World)
+Page Title:
+Login Module – Technical Design
+
+Page Content:
+
+Feature overview
+
+JIRA ticket links:
+
+AUTH-12 (Login story)
+
+AUTH-18 (Bug fix)
+
+API request/response
+
+Screenshots
+
+🔖 Linking JIRA Tickets in Confluence
+
+You can directly add:
+
+JIRA Issue: AUTH-12
+
+
+It shows:
+
+Status
+
+Assignee
+
+Priority
+
+👉 Live sync with JIRA 🎯
+
+👥 Who Uses Confluence
+
+Developers
+
+Testers
+
+Product Owners
+
+Managers
+
+DevOps Engineers
+
+🆚 Confluence vs JIRA
+Confluence	JIRA
+Documentation	Task tracking
+Pages & wiki	Tickets & workflows
+Long-term knowledge	Day-to-day work
+“How & Why”	“What & When”
+🏢 Real Company Example
+
+During a sprint:
+
+JIRA → Track tickets (AUTH-12)
+
+Confluence → Document:
+
+Sprint goals
+
+Design decisions
+
+Release summary
+
+🎤 Interview Answer (Short & Strong)
+
+Confluence is a collaboration and documentation tool used to create project documents, meeting notes, and knowledge bases. It integrates with JIRA to link documentation with tickets.
+
+💡 Pro Tip (For Freshers)
+
+If asked:
+
+“Have you used Confluence?”
+
+Say:
+
+“Yes, for maintaining sprint documentation, technical design pages, and linking JIRA tickets.”
+  
+changeManagement and incidentManagement :
+       
+  Change Management and Incident Management are IT service management (ITSM) processes, commonly used in tools like ServiceNow, JIRA Service Management, BMC Remedy.
+
+I’ll explain both very simply, with real-life examples and interview-ready points.
+
+🔄 Change Management
+👉 What is Change Management?
+
+Change Management is the process of planning, approving, and implementing changes in a system without breaking production.
+
+Simple line:
+Change Management = controlled change in production
+
+🔧 Examples of Changes
+
+Deploying new feature
+
+Upgrading database
+
+Changing server configuration
+
+Patching security vulnerability
+
+🔁 Change Management Flow
+Change Request → Approval → Implementation → Testing → Closure
+
+🧾 Change Ticket Example
+CHG-1023
+
+
+Change Type: Normal
+Description: Deploy login feature
+Risk: Medium
+Approval: Manager + CAB
+Status: Approved
+
+📌 Types of Changes
+
+1️⃣ Standard Change – Low risk, pre-approved
+
+Restart service
+
+2️⃣ Normal Change – Needs approval
+
+Feature deployment
+
+3️⃣ Emergency Change – Immediate fix
+
+Production outage patch
+
+🎤 Interview Answer (Change Management)
+
+Change Management ensures that changes are implemented in a controlled manner to minimize risk and avoid production issues.
+
+🚨 Incident Management
+👉 What is Incident Management?
+
+Incident Management is the process of restoring service as quickly as possible when something breaks.
+
+Simple line:
+Incident Management = fix production issue fast
+
+🚩 Examples of Incidents
+
+Website down
+
+API not responding
+
+Payment failure
+
+Server crash
+
+🔁 Incident Management Flow
+Incident Reported → Assigned → Fixed → Resolved → Closed
+
+🧾 Incident Ticket Example
+INC-4512
+
+
+Issue: Login service down
+Priority: P1 (Critical)
+Assigned To: DevOps
+Status: Resolved
+
+📌 Incident Priority Levels
+
+P1 – Critical (system down)
+
+P2 – High (major feature down)
+
+P3 – Medium
+
+P4 – Low
+
+🎤 Interview Answer (Incident Management)
+
+Incident Management focuses on restoring normal service quickly to reduce business impact.
+
+🆚 Change Management vs Incident Management
+Change Management	Incident Management
+Planned activity	Unplanned issue
+Prevents issues	Fixes issues
+Needs approval	Immediate action
+Before problem	After problem
+🔗 Real DevOps Example
+
+🚨 Incident: Payment service down → INC-4512
+
+🔄 Change: Deploy hotfix → CHG-1023
+
+Both are linked in ITSM tools.
+
+🧠 One-Line Difference (Interview Gold)
+
+Change Management avoids incidents, Incident Management resolves incidents.  
+
+lec : 30 : Jira -parent : Attlassian
+============================
+
+scrum : used in agile as a timebox.
+
+active sprint : here will show all the detail like who is doing which work and what is the status of work.
+Daily standups : where you will tell what u had done yesterday , whats your work today and if any backlogs. and these will be asked by scrum master.
+
+mid sprint review : will check if you are going in the right direction or not.
+
+story point is basiclly giving point to work according to the complexity of work in a fibonacci manner.(1-13).
+
+
+Day : 23 : introduction to containers (lec : 31)
+========================================
+
+introduction :
+docker :
+Buildah :
+
+VM : advancement of physical server.
+Hypervisor is basically use Virtualization to create Virtual machine(logical seperation using seperate virtual os ) on top of the physical server.
+
+then why container ? 
+   
+   overtime you will realise you are not using all the memory allocated to a particular server(vm).
+   i.e they are not using the resourse to fullest capacity.
+
+ suppose one vm is having capacity of 25 gb ram and 25 cpu 
+ and at the highest load or capacity is  using 10 gb and 6 cpu still it is wasting 15 gb ram and 19 cpu.that means when load was less or no load was there , it is wasting huge amount of resourse.
+
+ Now this problem is solved to some extent by using containers.
+
+ Architecture of container 
+ 1) create container(docker) on top of vm (more used)
+ 2) create container(docker) on top of physical server
+
+
+container are very lightweight in nature as they donot have complete os(minimal os or base image). use resouser from base os or on which they are running on.
+
+docker container is packaged(bundle) of application libraries + system dependencies.
+
+to take a backup of your vm or create a image of vm , 
+you will create a snapshot(2 gb , 3 gb)  but with container it will lies in mb.
+
+lifecycle of docker : 
+  write a docker file: docker build
+  to create image : docker run -> will create contianer.
+
+  dockerengine : single point of failure 
+  to avoid this , buildah will aim to solve problem layer and single point failure , it also support docker image.
+
+
+lec: 32 : Docker zero to hero
+==================================
+
+What is a container ?
+A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another. A Docker container image is a lightweight, standalone, executable package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings.
+
+Ok, let me make it easy !!!
+
+A container is a bundle of Application, Application libraries required to run your application and the minimum system dependencies.
+
+Screenshot 2023-02-07 at 7 18 10 PM
+
+Containers vs Virtual Machine
+Containers and virtual machines are both technologies used to isolate applications and their dependencies, but they have some key differences:
+
+1. Resource Utilization: Containers share the host operating system kernel, making them lighter and faster than VMs. VMs have a full-fledged OS and hypervisor, making them more resource-intensive.
+
+2. Portability: Containers are designed to be portable and can run on any system with a compatible host operating system. VMs are less portable as they need a compatible hypervisor to run.
+
+3. Security: VMs provide a higher level of security as each VM has its own operating system and can be isolated from the host and other VMs. Containers provide less isolation, as they share the host operating system.
+Management: Managing containers is typically easier than managing VMs, as containers are designed to be lightweight and fast-moving.
+Why are containers light weight ?
+Containers are lightweight because they use a technology called containerization, which allows them to share the host operating system's kernel and libraries, while still providing isolation for the application and its dependencies. This results in a smaller footprint compared to traditional virtual machines, as the containers do not need to include a full operating system. Additionally, Docker containers are designed to be minimal, only including what is necessary for the application to run, further reducing their size.
+
+Let's try to understand this with an example:
+
+Below is the screenshot of official ubuntu base image which you can use for your container. It's just ~ 22 MB, isn't it very small ? on a contrary if you look at official ubuntu VM image it will be close to ~ 2.3 GB. So the container base image is almost 100 times less than VM image.
+
+Screenshot 2023-02-08 at 3 12 38 PM
+
+To provide a better picture of files and folders that containers base images have and files and folders that containers use from host operating system (not 100 percent accurate -> varies from base image to base image). Refer below.
+
+Files and Folders in containers base images
+    /bin: contains binary executable files, such as the ls, cp, and ps commands.
+
+    /sbin: contains system binary executable files, such as the init and shutdown commands.
+
+    /etc: contains configuration files for various system services.
+
+    /lib: contains library files that are used by the binary executables.
+
+    /usr: contains user-related files and utilities, such as applications, libraries, and documentation.
+
+    /var: contains variable data, such as log files, spool files, and temporary files.
+
+    /root: is the home directory of the root user.
+Files and Folders that containers use from host operating system
+    The host's file system: Docker containers can access the host file system using bind mounts, which allow the container to read and write files in the host file system.
+
+    Networking stack: The host's networking stack is used to provide network connectivity to the container. Docker containers can be connected to the host's network directly or through a virtual network.
+
+    System calls: The host's kernel handles system calls from the container, which is how the container accesses the host's resources, such as CPU, memory, and I/O.
+
+    Namespaces: Docker containers use Linux namespaces to create isolated environments for the container's processes. Namespaces provide isolation for resources such as the file system, process ID, and network.
+
+    Control groups (cgroups): Docker containers use cgroups to limit and control the amount of resources, such as CPU, memory, and I/O, that a container can access.
+    
+It's important to note that while a container uses resources from the host operating system, it is still isolated from the host and other containers, so changes to the container do not affect the host or other containers.
+
+Note: There are multiple ways to reduce your VM image size as well, but I am just talking about the default for easy comparision and understanding.
+
+so, in a nutshell, container base images are typically smaller compared to VM images because they are designed to be minimalist and only contain the necessary components for running a specific application or service. VMs, on the other hand, emulate an entire operating system, including all its libraries, utilities, and system files, resulting in a much larger size.
+
+I hope it is now very clear why containers are light weight in nature.
+
+Docker
+What is Docker ?
+Docker is a containerization platform that provides easy way to containerize your applications, which means, using Docker you can build container images, run the images to create containers and also push these containers to container regestries such as DockerHub, Quay.io and so on.
+
+In simple words, you can understand as containerization is a concept or technology and Docker Implements Containerization.
+
+Docker Architecture ?
+image
+
+The above picture, clearly indicates that Docker Deamon is brain of Docker. If Docker Deamon is killed, stops working for some reasons, Docker is brain dead :p (sarcasm intended).
+
+Docker LifeCycle
+We can use the above Image as reference to understand the lifecycle of Docker.
+
+There are three important things,
+
+docker build -> builds docker images from Dockerfile
+docker run -> runs container from docker images
+docker push -> push the container image to public/private regestries to share the docker images.
+Screenshot 2023-02-08 at 4 32 13 PM
+
+Understanding the terminology (Inspired from Docker Docs)
+Docker daemon
+The Docker daemon (dockerd) listens for Docker API requests and manages Docker objects such as images, containers, networks, and volumes. A daemon can also communicate with other daemons to manage Docker services.
+
+Docker client
+The Docker client (docker) is the primary way that many Docker users interact with Docker. When you use commands such as docker run, the client sends these commands to dockerd, which carries them out. The docker command uses the Docker API. The Docker client can communicate with more than one daemon.
+
+Docker Desktop
+Docker Desktop is an easy-to-install application for your Mac, Windows or Linux environment that enables you to build and share containerized applications and microservices. Docker Desktop includes the Docker daemon (dockerd), the Docker client (docker), Docker Compose, Docker Content Trust, Kubernetes, and Credential Helper. For more information, see Docker Desktop.
+
+Docker registries
+A Docker registry stores Docker images. Docker Hub is a public registry that anyone can use, and Docker is configured to look for images on Docker Hub by default. You can even run your own private registry.
+
+When you use the docker pull or docker run commands, the required images are pulled from your configured registry. When you use the docker push command, your image is pushed to your configured registry. Docker objects
+
+When you use Docker, you are creating and using images, containers, networks, volumes, plugins, and other objects. This section is a brief overview of some of those objects.
+
+Dockerfile
+Dockerfile is a file where you provide the steps to build your Docker Image.
+
+Images
+An image is a read-only template with instructions for creating a Docker container. Often, an image is based on another image, with some additional customization. For example, you may build an image which is based on the ubuntu image, but installs the Apache web server and your application, as well as the configuration details needed to make your application run.
+
+You might create your own images or you might only use those created by others and published in a registry. To build your own image, you create a Dockerfile with a simple syntax for defining the steps needed to create the image and run it. Each instruction in a Dockerfile creates a layer in the image. When you change the Dockerfile and rebuild the image, only those layers which have changed are rebuilt. This is part of what makes images so lightweight, small, and fast, when compared to other virtualization technologies.
+
+INSTALL DOCKER
+A very detailed instructions to install Docker are provide in the below link
+
+https://docs.docker.com/get-docker/
+
+For Demo,
+
+You can create an Ubuntu EC2 Instance on AWS and run the below commands to install docker.
+
+sudo apt update
+sudo apt install docker.io -y
+Start Docker and Grant Access
+A very common mistake that many beginners do is, After they install docker using the sudo access, they miss the step to Start the Docker daemon and grant acess to the user they want to use to interact with docker and run docker commands.
+
+Always ensure the docker daemon is up and running.
+
+A easy way to verify your Docker installation is by running the below command
+
+docker run hello-world
+If the output says:
+
+docker: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.24/containers/create": dial unix /var/run/docker.sock: connect: permission denied.
+See 'docker run --help'.
+This can mean two things,
+
+Docker deamon is not running.
+Your user does not have access to run docker commands.
+Start Docker daemon
+You use the below command to verify if the docker daemon is actually started and Active
+
+sudo systemctl status docker
+If you notice that the docker daemon is not running, you can start the daemon using the below command
+
+sudo systemctl start docker
+Grant Access to your user to run docker commands
+To grant access to your user to run the docker command, you should add the user to the Docker Linux group. Docker group is create by default when docker is installed.
+
+sudo usermod -aG docker ubuntu
+In the above command ubuntu is the name of the user, you can change the username appropriately.
+
+NOTE: : You need to logout and login back for the changes to be reflected.
+
+Docker is Installed, up and running 🥳🥳
+Use the same command again, to verify that docker is up and running.
+
+docker run hello-world
+Output should look like:
+
+....
+....
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+...
+...
+Great Job, Now start with the examples folder to write your first Dockerfile and move to the next examples. Happy Learning :)
+Clone this repository and move to example folder
+git clone https://github.com/iam-veeramalla/Docker-Zero-to-Hero
+cd  examples
+Login to Docker [Create an account with https://hub.docker.com/]
+docker login
+Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
+Username: abhishekf5
+Password:
+WARNING! Your password will be stored unencrypted in /home/ubuntu/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+Build your first Docker Image
+You need to change the username accoringly in the below command
+
+docker build -t abhishekf5/my-first-docker-image:latest .
+Output of the above command
+
+    Sending build context to Docker daemon  992.8kB
+    Step 1/6 : FROM ubuntu:latest
+    latest: Pulling from library/ubuntu
+    677076032cca: Pull complete
+    Digest: sha256:9a0bdde4188b896a372804be2384015e90e3f84906b750c1a53539b585fbbe7f
+    Status: Downloaded newer image for ubuntu:latest
+     ---> 58db3edaf2be
+    Step 2/6 : WORKDIR /app
+     ---> Running in 630f5e4db7d3
+    Removing intermediate container 630f5e4db7d3
+     ---> 6b1d9f654263
+    Step 3/6 : COPY . /app
+     ---> 984edffabc23
+    Step 4/6 : RUN apt-get update && apt-get install -y python3 python3-pip
+     ---> Running in a558acdc9b03
+    Step 5/6 : ENV NAME World
+     ---> Running in 733207001f2e
+    Removing intermediate container 733207001f2e
+     ---> 94128cf6be21
+    Step 6/6 : CMD ["python3", "app.py"]
+     ---> Running in 5d60ad3a59ff
+    Removing intermediate container 5d60ad3a59ff
+     ---> 960d37536dcd
+    Successfully built 960d37536dcd
+    Successfully tagged abhishekf5/my-first-docker-image:latest
+Verify Docker Image is created
+docker images
+Output
+
+REPOSITORY                         TAG       IMAGE ID       CREATED          SIZE
+abhishekf5/my-first-docker-image   latest    960d37536dcd   26 seconds ago   467MB
+ubuntu                             latest    58db3edaf2be   13 days ago      77.8MB
+hello-world                        latest    feb5d9fea6a5   16 months ago    13.3kB
+Run your First Docker Container
+docker run -it abhishekf5/my-first-docker-image
+Output
+
+Hello World
+Push the Image to DockerHub and share it with the world
+docker push abhishekf5/my-first-docker-image
+Output
+
+Using default tag: latest
+The push refers to repository [docker.io/abhishekf5/my-first-docker-image]
+896818320e80: Pushed
+b8088c305a52: Pushed
+69dd4ccec1a0: Pushed
+c5ff2d88f679: Mounted from library/ubuntu
+latest: digest: sha256:6e49841ad9e720a7baedcd41f9b666fcd7b583151d0763fe78101bb8221b1d88 size: 1157
+
+
+
+ls 
+Dockerfile
+
+vim dockerfile (this is called containerization)
+FROM Ubuntu:latest
+
+WORKDIR /app
+
+COPY . /app
+
+RUN apt-get update && apt-get install -y python3 python3-pip
+
+ENV Name world
+
+CMD ["python3", "app.py"]
+
+use cmd : 
+  docker run -it abhishekf5/my-first-docker-image:latest
+    
+    hello world
+Now to share this project first login to docker hub
+
+   docker login
+   username :
+   password:
+
+   docker push abhishekf5/my-first-docker-image:latest
+
+
+difference betweem cmd and entryPoint
+
+Both CMD and ENTRYPOINT define what runs when a container starts, but they behave very differently.
+
+🔹 CMD (Default Command)
+What it does
+
+Provides a default command
+
+Can be overridden easily at runtime
+
+Example
+FROM ubuntu
+CMD ["echo", "Hello World"]
+
+
+Run:
+
+docker run myimage
+
+
+Output:
+
+Hello World
+
+
+Override CMD:
+
+docker run myimage echo "Hi Isha"
+
+
+Output:
+
+Hi Isha
+
+
+✅ CMD is flexible
+
+🔹 ENTRYPOINT (Fixed Command)
+What it does
+
+Defines the main executable
+
+Cannot be replaced easily
+
+Arguments are appended
+
+Example
+FROM ubuntu
+ENTRYPOINT ["echo"]
+
+
+Run:
+
+docker run myimage Hello World
+
+
+Output:
+
+Hello World
+
+
+ENTRYPOINT always runs, arguments change.
+
+🔹 CMD + ENTRYPOINT (Best Practice)
+Example
+FROM ubuntu
+ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD ["--server.port=8080"]
+
+
+Run normally:
+
+docker run myapp
+
+
+Executes:
+
+java -jar app.jar --server.port=8080
+
+
+Override CMD:
+
+docker run myapp --server.port=9090
+
+
+ENTRYPOINT stays same, CMD changes.
+
+🔥 Key Differences (Interview Table)
+Feature	CMD	ENTRYPOINT
+Purpose	Default command	Main executable
+Can be overridden	✅ Yes	❌ No (easily)
+Arguments handling	Replaced	Appended
+Best for	Optional defaults	Fixed app
+Common usage	Shell commands	Applications
+
+lec 34 : Multi stage docker builds & Distroless images
+===================================
+
+why multistage ? bcs with normal docker containerization there is many issue like :
+   suppose you have one calculator simple python application 
+    for running this application , you need first ubuntu  or cendos and then 
+    work directory and then run apt get update && apt-get install -y python3 python3-pip
+    and then your application code and then run python3 app.py(and other libraries that need to be installed )
+
+    these are needs for building application but we are using it for running the application
+
+FROM ubuntu
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y python3 python3-pip
+
+COPY . .
+
+RUN pip3 install -r requirements.txt
+
+CMD ["python3", "app.py"]
+
+What’s happening here?
+
+This image contains:
+
+❌ Ubuntu OS
+
+❌ apt package manager
+
+❌ python3 & pip
+
+❌ build tools
+
+❌ source code
+
+❌ dependency cache
+
+🚨 Issues with this approach
+1️⃣ Huge Image Size
+
+Ubuntu itself ~70MB
+
+apt + build tools increase size
+
+Final image easily 300–500MB
+
+➡️ We only need:
+ python + app + dependencies
+
+2️⃣ Security Risk
+
+apt, bash, package managers present
+
+More tools = larger attack surface
+
+➡️ Production containers should be minimal
+
+3️⃣ Build Tools Used at Runtime
+
+You said it perfectly 👇
+
+These are needed for building the application, but we are using them for running the application.
+
+Exactly.
+
+Examples:
+
+pip, apt
+
+compilers
+
+cache files
+
+They are useless at runtime.
+
+4️⃣ Slower Startup & Deployment
+
+Large images take longer to:
+
+build
+
+push to registry
+
+pull to server
+
+✅ Solution: Multi-Stage Docker Build
+Idea in one line:
+
+Use heavy tools to build → discard them → keep only what is required to run.
+
+🏗️ Multi-Stage Dockerfile (Python Calculator Example)
+# ---------- BUILD STAGE ----------
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+# ---------- RUNTIME STAGE ----------
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY --from=builder /app /app
+
+CMD ["python", "app.py"]
+
+🔍 What’s Happening Internally?
+🏭 Build Stage
+
+Used for:
+
+Installing dependencies
+
+Preparing app
+
+Contains:
+
+pip
+
+build cache
+
+temp files
+
+🗑️ This stage is discarded
+
+🚀 Runtime Stage
+
+Contains ONLY:
+
+Python runtime
+
+Installed libraries
+
+Application code
+
+✔️ No apt
+✔️ No build tools
+✔️ Minimal image
+
+| Aspect        | Single-Stage | Multi-Stage |
+| ------------- | ------------ | ----------- |
+| Image size    | ❌ Large      | ✅ Small     |
+| Security      | ❌ Risky      | ✅ Safer     |
+| Build tools   | ❌ Present    | ✅ Removed   |
+| Deployment    | ❌ Slow       | ✅ Fast      |
+| Best practice | ❌ No         | ✅ Yes       |
+
+
+🧠 Why This Matters in Production
+
+In Kubernetes / CI-CD:
+
+Images pulled hundreds of times
+
+Smaller images = faster scaling
+
+Less memory usage
+
+Better security posture
+
+🎯 Interview-Perfect Explanation (Say This)
+
+“In normal Docker builds, we install OS packages and build tools that are required only during build time, but they remain in the final image and are unnecessarily used at runtime. Multi-stage builds separate build-time and runtime dependencies, allowing us to ship a smaller, more secure, and production-ready image.”
+
+🔥 Bonus: Even Better (Distroless Image)
+
+FROM gcr.io/distroless/python3
+COPY --from=builder /app /app
+CMD ["app.py"]
+
+
+lec : 35
+Docker BInd Mounts and Volumes 
+========================
+Major problem with container(nginx) : 
+   so ngins applciaton will continously put user information(ip address , users ) in the log file , for instance container gets down and the moment it gets down , logfile data will be deleted(big issue) bcs container are ephimeral(short lived) in nature
+
+another problem is : 
+   one is frontend container and other is backend container in which , writing is keep going which will be shown in frontend container . Now if backend is down , if there is no Persistent storage then all the data (yesterday and before) will be deleted and it will show only todays data.
+
+ solution :
+   1) Bind Mount 
+   2) Volumes 
+
+  Bind Mount : Bind a host directory to a container directory
+ 
+
+  Volumes : offer u bettter lifecycle , using docker command , you can create volume and can manage it like attach , detached, create ,destroy and so on .
+
+  volume will be mount on container and persist the data even if the container is down 
+
+-v and --mount are same thing just diff is -v <arguments(source destination)>  ,  --mount  src , destination , permisiion (nOte : mount is more verbose)
+
+cmd :
+  docker volume create isha 
+
+  docker volume ls
+ local isha 
+
+ to understand any volume : 
+  docker volume inspect isha
+     -will get deatil of isha volume
+
+
+to delete : 
+  docker volume rm isha
+
+
+to mount : 
+//first cretae image :
+  vim Dockerfile 
+
+  from ubuntu
+
+
+  docker build . 
+
+  docker build -t volumedemo Dockerfile
+  //build the image with name volumedemo
+
+  docker volume create isha
+
+  docker run -d --mount source=isha,target=/spp volumedemo: latest
+
+  docker ps==> will show the container id (running contianer)
+
+  to delet the volume , first stop conatiner .
+
+lec : 36 DOcker network :
+=========================      
+
+ Networking allow conatiner to communicate/isolate  with each other amd host system.
+ Docker Network allows containers to communicate with each other, with the host system, and with external networks.
+
+🔹 What is Docker Networking?
+
+Docker networking enables container-to-container, container-to-host, and container-to-external-world communication using virtual networks.
+
+Each container gets:
+
+An IP address
+
+A network interface
+
+DNS-based service discovery (in user-defined networks)
+
+🔹 Types of Docker Networks
+1️⃣ Bridge Network (Default)
+
+Default network created by Docker.
+
+Containers on the same bridge network can communicate.
+
+Best for single-host applications.
+
+✅ Use case: Local development, simple apps.
+
+docker network ls
+docker run --network bridge nginx
+
+2️⃣ Host Network
+
+Container uses the host’s network directly.
+
+No isolation between container and host.
+
+Faster performance (no NAT).
+
+❗ Not available on Docker Desktop for Windows/Mac.
+
+✅ Use case: High-performance applications.
+
+docker run --network host nginx
+
+3️⃣ None Network
+
+No networking at all.
+
+Container is completely isolated.
+
+✅ Use case: Security-focused or standalone tasks.
+
+docker run --network none alpine
+
+4️⃣ Overlay Network
+
+Used in Docker Swarm or Kubernetes.
+
+Allows containers on different hosts to communicate.
+
+✅ Use case: Microservices and distributed systems.
+
+5️⃣ Macvlan Network
+
+Assigns a real MAC address to containers.
+
+Containers appear as physical devices on the network.
+
+✅ Use case: When containers need to be accessed like physical machines.
+
+🔹 Summary Table
+Network Type	Scope	Use Case
+Bridge	Single host	Default container communication
+Host	Host-level	High performance
+None	Isolated	Secure workloads
+Overlay	Multi-host	Microservices
+Macvlan	Physical network	Legacy systems
+🔹 Interview One-Liner
+
+Docker networking enables communication between containers using bridge, host, overlay, macvlan, and none networks depending on i solation and scalability needs.
+
+so whenever any host is created , one eth0 netwrok is associtated to it which is default network.
+  
+ Now when you create a container(have ip which will be dff from eth0) so container cannot ping to host.
+ so to solve this , whenever you will create a container(docker)  , docker will create a virtual netwrok for that container(docker0- Veth) which is called bridge netwrokinhg  
+    
+ 2) host networking : secure 
+
+You can create custom bridge Netwrok
+
+lec : 37 
+=====================
+
+Inteview question :
+  what is docker : open source containerization platform which run the lifecycyle of container ,which helps develope to package application in container and run them in docker container .
+
+ How container are different from virtual machine : 
+
+  1) light weight as there is not complete  os but they have minial dependencies that are required to run the application.
+  2) faster 
+  3) secure 
+  4) portable
+
+docker lifecycyle :
+   write a docker filr -> building a docker image -> cretaing a container -> pushing it into registry.
+
+different docker component : 
+   client (docker cli): build , pull ,run 
+   docker -host : docker deomon , containe and images 
+   registry : docker hub ,nginx
+
+differnce between docker copy and docker add :
+   add can copy  the file from a url unlike copy can copy file from host sytem into the container.
+
+difference between cmd and entrypoint :
+     CLI argutment using the docker run command will override the arguments specified uding the cmd instruction.
+
+     wheresas ENTRYPOINT instruction in the shell form will not override additional argument provided using CLI parameter or eevn though the cmd commands.
+
+netwroking types in docker and default ? 
+    defaukt : bridge 
+
+    you can chaneg default type and can ci=onfigur eone of them : 
+       Bridge , Overlay , Host , MacVian
     
 
+How you isolae netwroking between the container ? 
+   you can cretae your own bridge secure netwrok 
+    --netwrok = secure netwrok 
+
+
+Multi stage build in docker ?
+   reduce the size of docker imageby using docker binary int the 2nd stage .allow you to copy artifatc from one stage to other .
+
+Distroless images : 
+it containe only your application and runtime dependencies, dont contain any package manager ,sheel or built tooks , they are vety small and lightweight.
+
+
+challenges with docker : 
+
+   docker is single daemon process , can cause single point of failure .-solution : buildah , podman  
+    daemon run as root user , that can be secutiry threat.
+    resouce constraint : if u=you are running to many container on single host ,result in slow performance 
+
+
+steps would you take to secure container :
+   1) use distroless or image with not too many packages as your final image in multi stage build 
+   2) netwrok is configured properly , if req , use custom bridge netwrok and isolet them from host netwrok.
+   3) use utilities like sync to scan your images 
+
+
+lec : 38 , Docker compose 
+===============================
+
+diff between compose and kubernetes 
+
+🔹 What is Docker Compose?
+
+Docker Compose is a tool used to run and manage multi-container applications on a single machine (mostly for development and testing).
+
+You define all services (app, database, cache, etc.) in a docker-compose.yml file and run them together.
+
+✅ Key Features:
+
+Runs on one machine
+
+Simple YAML configuration
+
+Easy to set up and use
+
+Best for development and testing
+
+No auto-scaling or self-healing
+
+Example:
+version: '3'
+services:
+  app:
+    image: myapp
+    ports:
+      - "8080:8080"
+  db:
+    image: mysql
+
+
+Run with:
+
+docker-compose up
+
+🔹 What is Kubernetes?
+
+Kubernetes (K8s) is a container orchestration platform used to manage large-scale, production-grade applications across multiple machines (clusters).
+
+It automatically handles:
+
+Deployment
+
+Scaling
+
+Load balancing
+
+Self-healing
+
+Rolling updates
+
+✅ Key Features:
+
+Runs on multiple nodes (cluster)
+
+Automatic scaling & restart
+
+High availability
+
+Advanced networking & load balancing
+
+Used in production environments
+
+🔥 Key Differences (Simple Table)
+Feature	Docker Compose	Kubernetes
+Purpose	Local development	Production deployment
+Environment	Single machine	Multiple machines (cluster)
+Setup complexity	Very easy	Complex
+Scaling	Manual	Automatic
+Load balancing	❌ No	✅ Yes
+Self-healing	❌ No	✅ Yes
+YAML file	docker-compose.yml	Deployment, Service, Pod YAMLs
+Best for	Dev/Test	Production
+🧠 Simple Analogy
+
+Docker Compose → Like managing a small food stall
+
+Kubernetes → Like managing a large restaurant chain
+
+🧩 When to Use What?
+
+✔ Use Docker Compose when:
+
+Developing locally
+
+Testing applications
+
+Small projects
+
+✔ Use Kubernetes when:
+
+Running in production
+
+Need high availability
+
+App must scale automatically
 
 
 
+docker compose is a tool which is used to manage multi container application on a single machine.
+
+suppose you have an application : 4 microservice , 1 db and Redis , how will you manage all these container all at once .
+
+ problem with traditional docker is : 
+     1.)managing lifecycle , taking dependencies into consideration.
+    2) running so many docker build and docker run commands.
+
+
+  docker compose up : only one commad to run all the containers
+
+how does it work ? comes with docker installation.
+
+ how to write docker compose ?
+ yaml.file
+       service : 
+         web1 :
+           build : 
+           port:
+           hostname :
+         web2 :
+           build :
+           deploy : 
+         db :
+         redis :
+
+         nginx : 
+           depends_on : //will tell first required to start
+
+
+when is docker compose is used ? 
+: local development
+: CI/CD
+: testing (QE)
+
+lec : 40 : kubernetes 
+===============================
+  
+diff between docker and kubernetes ?
+   
+  🔹 Difference Between Docker and Kubernetes
+Docker
+
+Docker is a container platform used to build, package, and run applications inside containers.
+
+A container is ephemeral (short-lived) in nature.
+
+Containers usually run on a single host machine.
+
+If a container stops or crashes, the application becomes unavailable unless restarted manually.
+
+Docker by itself does not provide auto-scaling or self-healing.
+
+It is mainly used for development and testing environments.
+
+Kubernetes
+
+Kubernetes is a container orchestration platform used to manage, deploy, and scale containerized applications automatically.
+
+It manages multiple containers across multiple machines (cluster).
+
+Provides self-healing:
+If a container or pod fails, Kubernetes automatically restarts or replaces it.
+
+Supports auto-scaling based on CPU/memory usage.(replica set,replication controller)
+
+Provides load balancing, distributing traffic evenly across containers.
+
+Designed for production-grade applications.
+
+
+| Feature            | Docker                  | Kubernetes                       |
+| ------------------ | ----------------------- | -------------------------------- |
+| Type               | Container platform      | Container orchestration platform |
+| Scope              | Single host             | Multi-node cluster               |
+| Container lifetime | Ephemeral (short-lived) | Managed & auto-recovered         |
+| Auto healing       | ❌ Not supported         | ✅ Supported                      |
+| Auto scaling       | ❌ Not supported         | ✅ Supported                      |
+| Load balancing     | ❌ Not supported         | ✅ Supported                      |
+| Use case           | Development / Testing   | Production environments          |
+
+
+lec : 41 
+  K8s architecture
+  ======================
+     lets compare with docker 
+      In docker there is container , in k8s there is pod.
+
+  //creation of container in docker : 
+
+  there is vm on top of which you have install docker, and on top of which you have run a container(nothing will happened ) 
+  why ? bcs just like java req jjava runtime , container req container runtitme called docker shim
+
+  now in k8s : create master and worker node.
+  now your request(pod) dont directly go to worker(data plane) , it will always go through master , something called control plane
+worker Node :
+  In k8s , kubelet(docker shim/docker engine) is compnent which is responsible for running/managing the pod.
+  container runtime (smae work as docker)
+
+  note : docker support only docker shim whereas kubernetes support docker shim, container d , crio or any other contaier runtime which implement container interface.
+
+  In k8s , there is kube proxy(uses IP tables for congiguration) just like docker0 or bridge netwrok.
+
+ Mater Node : 
+   API server : core copmponent  -> basically expose k8s to external world -decide what to do
+
+   scheduler : responsible for scheduling your pod /resouce on k8s - -decide where to do 
+
+   etcd : key-value store for k8s, store entire k8s cluster information in form of obj or k-v pair.
+
+   controller manager : manage controller like replica set, that ensure all the pod is running and working 
+   cloud controller manager : 
+     we know k8s can run on cloud platform like EKS, AKS so , eg : there is request to cretae a load storage,iif u directly send this req to k8s , k8s has to understand the undelying cloud provider (aws/aks) and this has to manage by cloud controller manageer
+
+
+explaination : 
+🏗️ Kubernetes Architecture (Explained with Docker Comparison)
+🔹 Docker vs Kubernetes (Basic Understanding)
+
+Docker is a container platform — it helps you build and run containers.
+
+Kubernetes (K8s) is a container orchestration platform — it manages multiple containers across multiple machines.
+
+🔹 Container vs Pod
+Docker	Kubernetes
+Container	Pod
+Smallest deployable unit	Smallest deployable unit
+One container	Pod can contain one or more containers
+Managed by Docker	Managed by Kubernetes
+
+👉 Pod = Wrapper around one or more containers
+
+🔹 Docker Architecture (Simple)
+
+In Docker:
+
+You install Docker Engine on a machine (VM or physical server).
+
+Docker Engine includes:
+
+Docker Daemon
+
+Container Runtime
+
+When you run a container:
+
+Docker pulls image
+
+Docker creates container
+
+Application runs inside container
+
+⚠️ Docker works well on single machines, but it does not provide:
+
+Auto healing
+
+Auto scaling
+
+Cluster management
+
+🔹 Why Kubernetes Is Needed?
+
+Docker alone cannot handle:
+
+Multiple machines
+
+High availability
+
+Auto-scaling
+
+Self-healing
+
+Load balancing
+
+That’s why Kubernetes is used.
+
+🧠 Kubernetes Architecture Overview
+
+Kubernetes follows Master–Worker (Control Plane – Data Plane) architecture.
+
+            +---------------------+
+            |   Control Plane     |
+            |---------------------|
+            | API Server          |
+            | Scheduler           |
+            | Controller Manager  |
+            | etcd                |
+            +----------+----------+
+                       |
+           --------------------------------
+           |              |              |
+      Worker Node     Worker Node     Worker Node
+
+🔹 Worker Node (Data Plane)
+
+Worker Node is where actual applications run.
+
+Components:
+1️⃣ Kubelet
+
+Agent running on each worker node
+
+Communicates with API Server
+
+Ensures pods are running as defined
+
+Talks to container runtime
+
+2️⃣ Container Runtime
+
+Responsible for running containers
+
+Examples:
+
+Docker (older)
+
+containerd
+
+CRI-O
+
+👉 Kubernetes does not depend only on Docker
+It supports any runtime that follows CRI (Container Runtime Interface).
+
+3️⃣ Kube-proxy
+
+Handles networking and load balancing
+
+Uses iptables / IPVS
+
+Enables communication between:
+
+Pod ↔ Pod
+
+Pod ↔ Service
+
+External traffic → Pod
+
+🔹 Control Plane (Master Node)
+
+The brain of Kubernetes.
+
+1️⃣ API Server
+
+Entry point of Kubernetes
+
+All requests go through API Server
+
+Exposes REST APIs (kubectl, UI, CI/CD tools)
+
+Authenticates & validates requests
+
+📌 “Decides WHAT needs to be done”
+
+2️⃣ Scheduler
+
+Decides where a Pod should run
+
+Checks:
+
+CPU & memory availability
+
+Node health
+
+Affinity / taints / tolerations
+
+📌 “Decides WHERE to run the pod”
+
+3️⃣ etcd
+
+Distributed key–value store
+
+Stores entire cluster state
+
+Examples:
+
+Pod definitions
+
+Node info
+
+ConfigMaps
+
+Secrets
+
+📌 If etcd is lost → cluster is lost
+
+4️⃣ Controller Manager
+
+Ensures desired state = actual state
+
+Manages controllers like:
+
+ReplicaSet Controller
+
+Deployment Controller
+
+Node Controller
+
+Example:
+
+If 3 pods are required and 1 crashes → controller creates a new pod.
+
+5️⃣ Cloud Controller Manager (Important)
+
+Used when Kubernetes runs on cloud providers like:
+
+AWS (EKS)
+
+Azure (AKS)
+
+GCP (GKE)
+
+It handles cloud-specific operations, such as:
+
+Creating load balancers
+
+Attaching storage volumes
+
+Managing cloud routes
+
+📌 Without this, Kubernetes would not understand cloud infrastructure.
+
+🔁 Flow Summary (End-to-End)
+
+User runs kubectl apply
+
+Request goes to API Server
+
+API Server stores data in etcd
+
+Scheduler selects a worker node
+
+Kubelet pulls image via container runtime
+
+Pod starts running
+
+Kube-proxy manages networking
+
+Controllers continuously monitor health
+
+lec : 42 : K8s production systerm :  How to manage 100's of  k8s cluster ?
+
+🌐 Kubernetes in Production – Complete Explanation (Beginner → Advanced)
+
+This lecture explains how Kubernetes is actually used in real-world production environments, not just for learning or demos.
+
+🔹 1. Why This Topic Is Important
+
+Most people learn K ubernetes using:
+
+Minikube
+k3s
+Kind
+
+MicroK8s
+
+but These are local development tools, not production setups.
+
+But in real companies, DevOps engineers manage:
+
+Large Kubernetes clusters
+ 
+Multiple environments (dev, staging, prod)
+
+Cloud infrastructure
+
+Security, scaling, and upgrades
+
+👉 This lecture explains how real companies run Kubernetes in production.
+
+🔹 2. Local Kubernetes vs Production Kubernetes
+Local Kubernetes (For Learning)
+
+Examples:
+
+Minikube
+
+Kind
+
+MicroK8s
+
+✅ Good for:
+
+Learning
+
+Testing
+
+Local development
+
+❌ Not suitable for production because:
+
+Single node
+
+No HA (High Availability)
+
+No enterprise-grade support
+
+Not scalable
+
+Production Kubernetes
+
+Used by companies to run real applications.
+
+Key requirements:
+
+High availability
+
+Auto-scaling
+
+Security
+
+Monitoring
+
+Disaster recovery
+
+Vendor support
+
+🔹 3. What Is a Kubernetes Distribution?
+
+Kubernetes itself is open-source, but enterprises need:
+
+Stability
+
+Long-term support
+
+Easy upgrades
+
+Security patches
+
+So companies create distributions of Kubernetes.
+
+🔸 Example (Similar to Linux Distros):
+Linux	Kubernetes
+Ubuntu	EKS
+RedHat	OpenShift
+Amazon Linux	EKS
+CentOS	Rancher
+
+👉 A Kubernetes distribution = Kubernetes + extra tools + enterprise support.   
+
+🔹 4. Popular Kubernetes Distributions
+1️⃣ Vanilla Kubernetes
+
+Installed manually using tools like kubeadm
+
+No enterprise support
+
+Used by experienced teams
+
+2️⃣ Amazon EKS (Elastic Kubernetes Service)
+
+Managed Kubernetes by AWS
+
+AWS handles:
+
+Control plane
+
+Upgrades
+
+Patching
+
+You manage worker nodes
+
+✔ Highly used in production
+✔ Fully managed
+❌ Slightly expensive
+
+3️⃣ Red Hat OpenShift
+
+Enterprise Kubernetes
+
+Built on top of Kubernetes
+
+Comes with:
+
+CI/CD
+
+Security tools
+
+Monitoring
+
+Requires Red Hat subscription
+
+4️⃣ Rancher
+
+Kubernetes management platform
+
+Helps manage multiple clusters
+
+Works on top of existing Kubernetes
+
+5️⃣ Other Options
+
+Google GKE
+
+Azure AKS
+
+VMware Tanzu
+
+🔹 5. Why Companies Don’t Use Minikube in Production
+Reason	Explanation
+Not HA	Single node only
+No auto-healing	Manual recovery
+No support	Community only
+No scaling	Not suitable for production
+No SLA	Risky for business
+🔹 6. Real-World Kubernetes Architecture
+Typical Production Setup:
+Users
+   |
+Load Balancer
+   |
+Kubernetes Control Plane
+   |
+Worker Nodes (Pods & Containers)
+
+Components:
+
+Control Plane: API Server, Scheduler, Controller Manager, etcd
+
+Worker Nodes: Kubelet, Container Runtime, Kube-proxy
+
+🔹 7. Kubernetes Cluster Management (Real World)
+
+In real companies:
+
+You don’t manually create clusters
+
+You use automation tools
+
+Common Tools:
+| Tool      | Purpose                             |
+| --------- | ----------------------------------- |
+| **kops**  | Create & manage K8s clusters on AWS |
+| kubeadm   | Manual cluster setup                |
+| Terraform | Infrastructure provisioning         |
+| Helm      | App deployment                      |
+| ArgoCD    | GitOps deployment                   |
+
+🔹 8. What is kOps?
+
+kOps = Kubernetes Operations
+
+Used to:
+
+Create Kubernetes clusters
+
+Upgrade clusters
+
+Delete clusters
+
+Manage infrastructure
+ 
+Why kOps?
+
+Automates cluster lifecycle
+
+Uses S3 as state store
+
+Works great with AWS
+
+Production-ready
+
+🔹 9. Why S3 is Required in kOps?
+
+kOps stores:
+
+Cluster state
+
+Configuration
+
+Metadata
+
+So you need:
+
+AWS S3 bucket
+
+IAM permissions
+
+🔹 10. Kubernetes Cluster Creation Flow (High Level)
+
+Create AWS account
+
+Configure AWS CLI
+
+Create S3 bucket
+
+Use kops create cluster
+
+kOps creates:
+
+EC2 instances
+
+Load balancers
+
+Security groups
+
+Auto Scaling Groups
+
+Kubernetes cluster becomes ready
+
+🔹 11. Why Companies Use Managed Kubernetes (EKS)
+| Feature       | Self-managed | EKS         |
+| ------------- | ------------ | ----------- |
+| Control Plane | You manage   | AWS manages |
+| Upgrades      | Manual       | Automated   |
+| Security      | Manual       | Built-in    |
+| Support       | Community    | AWS support |
+
+
+👉 That’s why enterprises prefer EKS, AKS, or GKE.
+
+🔹 12. Interview Tip (Very Important)
+
+If asked:
+
+“Which Kubernetes are you using in production?”
+
+Correct answers:
+
+Amazon EKS
+
+OpenShift
+
+Rancher
+
+❌ Don’t say: Minikube / Kind
+
+🔹 13. Summary
+Topic	Explanation
+Kubernetes	Container orchestration
+Minikube	Learning tool
+Production K8s	Managed clusters
+EKS	AWS-managed Kubernetes
+kOps	Tool to manage Kubernetes lifecycle
+S3	Stores cluster state
+Cloud Providers	Offer reliability & support
+✅ Final Takeaway
+
+Minikube is for learning.
+Kubernetes distributions (EKS, OpenShift, Rancher) are for production.
+kOps is used to manage and operate Kubernetes clusters at scale.
+
+
+lec : 43 , kubernetes pods | deploy 
+===============================
+
+moving from docker ---> k8s 
+
+pod -> is described as a defination of hub to run container.
+
+for docker : docker run -d -p 80:80 httpd
+
+for k8s : you will pass this in pod.yaml file
+
+pod can be created using single conatiner or multiple containers.
+
+In pod , every thing is in yaml file where you will have specification : you will put container .
+In k8s , everything will be written in yaml file .
+
+if you put multiple contaier inside pod , then u will have shared stoage , shared n/w.
+
+kubectl ?? -> just like docker cli , k8s have kubectl (command line)
+  kubectl get nodes
+
+
+1) install kubectl 
+2) create k8s cluster : Minikube -> kops
+3) how to deploy pod 
+
+search kubectl download , download for windows -> copy scipt -> run in terminal
+
+kubectl version 
+
+
+2) local kubernetes version :
+ minikube , k3s , kind , MicroK8s
+
+ kind : k8s in docker 
+
+//install minikube 
+ in browser search minicube kubernetes , installation : os : linux : copy it : download -> run in terminal
+
+//creating a k8s cluster :
+minikube start    --> for beginner
+//how it cretae :
+  create vm -> single node k8s cluster
+
+when advance : 
+  use :
+   minikube statrt --memory = 4096 --driver=hyperlit
+
+
+>kubectl get nodes
+will show node : minikube 
+
+//installation of pod :
+
+ download vi pod.yml
+  apiVersion: v1
+  kind: Pod
+  metadata:
+    name: nginx
+  spec:
+    containers:
+    - name: nginx
+      image: nginx:1.14.2
+      ports:
+      - containerPort: 80
+
+
+//for docker : you will write same code as this 
+   docker run -d nginx:1.14.2 --name nginx -p 80.80
+
+-> kubectl create -f pod.yml
+ //ans will be pod created
+
+-> kubectl get pods -o wide 
+//ans will be detail(ip add n all)
+
+-> minicube ssh
+-> curl  <ip add>
+//ans will be one html page 
+
+lec : 44 Kubernetes deployment 
+=====================================
+
+container vs pod vs deployment 
+================================
+
+
+ 
+🌟 Kubernetes Deployment – Complete Explanation (Simple + Practical)
+
+This explanation covers everything discussed in the video — from Pods → Deployments → ReplicaSets → Auto-healing, explained step-by-step.
+
+1️⃣ Why Kubernetes? (Quick Recap)
+
+Before Kubernetes:
+
+We ran applications directly inside Docker containers
+
+If the container crashed → application went down ❌
+
+No auto-healing, no scaling, no self-management
+
+Kubernetes solves this by:
+
+Automatically restarting failed apps
+
+Scaling apps
+
+Managing infrastructure efficiently
+
+2️⃣ Container vs Pod vs Deployment (MOST IMPORTANT)
+🔹 Container
+
+A running instance of an image
+
+Created using Docker
+
+Example:
+
+docker run nginx
+
+
+Problem:
+
+If container dies → app is down
+
+No auto-healing
+
+No scaling
+
+🔹 Pod (Kubernetes Concept)
+
+A Pod is:
+
+The smallest unit in Kubernetes
+
+A wrapper around one or more containers
+
+💡 Think of a Pod = Container + Kubernetes features
+
+Pod can contain:
+
+1 main container
+
+Optional sidecar containers (logging, proxy, monitoring)
+
+👉 All containers in a pod:
+
+Share same IP
+
+Share storage
+
+Communicate via localhost
+
+Example:
+
+Pod
+ ├── App container
+ └── Sidecar container
+
+
+⚠️ But a Pod alone is not enough.
+
+Why?
+
+Because:
+
+If Pod crashes → it will NOT come back
+
+No auto-healing
+
+No scaling
+
+3️⃣ Why We Need Deployment
+❗ Problem with Pod
+
+If the Pod is deleted (by mistake or crash):
+
+❌ App is gone
+❌ No auto recovery
+
+That’s why Kubernetes introduced Deployment.
+
+4️⃣ What is a Deployment?
+
+A Deployment is a higher-level Kubernetes object that:
+
+✔ Creates Pods
+✔ Monitors them
+✔ Recreates them if they fail
+✔ Handles scaling
+✔ Enables zero-downtime deployment
+
+📌 You should NEVER create Pods directly in production.
+
+5️⃣ Deployment Architecture (Very Important)
+Deployment
+   ↓
+ReplicaSet
+   ↓
+Pods
+
+Explanation:
+
+Deployment
+
+High-level configuration
+
+Defines how many pods you want
+
+Handles updates & scaling
+
+ReplicaSet
+
+Ensures desired number of pods are always running
+
+Auto-heals pods if they die
+
+Pods
+
+Actual running application
+
+6️⃣ What is Auto-Healing?
+
+Auto-healing means:
+
+If a pod crashes, Kubernetes automatically creates a new one.
+
+Example:
+
+replicas: 3
+
+
+If 1 pod dies → Kubernetes automatically creates 1 new pod.
+
+This is handled by:
+➡️ ReplicaSet Controller
+
+7️⃣ What is Auto-Scaling?
+
+Auto-scaling means:
+
+Increasing or decreasing pod count based on demand.
+
+Example:
+
+Normal traffic → 2 pods
+
+High traffic → 5 pods
+
+Low traffic → 1 pod
+
+This is handled using:
+
+Replica count
+
+HPA (Horizontal Pod Autoscaler) (advanced topic)
+
+8️⃣ Why We Don’t Create Pods Directly
+Feature	Pod	Deployment
+Auto Healing	❌	✅
+Scaling	❌	✅
+Rolling Updates	❌	✅
+Zero Downtime	❌	✅
+Recommended for Prod	❌	✅
+
+✔ Always use Deployment in real-world projects
+
+9️⃣ What Happens When You Apply a Deployment?
+
+Example command:
+
+kubectl apply -f deployment.yaml
+
+
+Flow:
+
+Kubernetes reads the YAML
+
+Creates a Deployment
+
+Deployment creates a ReplicaSet
+
+ReplicaSet creates Pods
+
+Kubernetes keeps checking:
+
+Are desired replicas running?
+
+If not → creates new ones
+
+🔁 Auto-Healing Demo (Concept)
+
+If you delete a pod manually:
+
+kubectl delete pod pod-name
+
+
+What happens?
+
+ReplicaSet immediately detects missing pod
+
+Creates a new one automatically
+
+Zero downtime for users
+
+✅ This is self-healing
+
+🔄 Scaling Example
+
+If your deployment has:
+
+replicas: 3
+
+
+You change it to:
+
+replicas: 5
+
+
+Then Kubernetes:
+
+Creates 2 more pods
+
+Keeps all 5 running
+
+No downtime.
+
+🔑 Key Interview Questions & Answers
+❓ Difference between Pod and Deployment?
+| Pod                  | Deployment            |
+| -------------------- | --------------------- |
+| Single instance      | Manages multiple pods |
+| No auto-healing      | Auto-healing          |
+| Manual restart       | Automatic restart     |
+| Not production ready | Production ready      |
+
+❓ What is ReplicaSet?
+
+A Kubernetes controller that ensures the desired number of pods are always running.
+
+❓ What is Auto-healing?
+
+If a pod crashes or is deleted, Kubernetes automatically creates a new one.
+
+❓ Why not deploy containers directly?
+
+Because Kubernetes adds:
+
+Reliability
+
+Scalability
+
+Self-healing
+
+Zero downtime
+
+🧠 Final Summary (Interview Ready)
+
+Container → Runs application
+
+Pod → Wrapper around container
+
+Deployment → Manages pods
+
+ReplicaSet → Ensures desired number of pods
+
+Kubernetes → Orchestrates everything
+
+👉 Always deploy using Deployments, never Pods directly.
 
 
 
+lec : 45 Everything about k8s services
+=====================================
+
+✅ Kubernetes Services – Complete Explanation (Beginner to Advanced)
 
 
 
+Why Services are needed
+
+Problems without Services
+
+Pods, Deployments, ReplicaSets
+
+Auto-healing
+
+Service Discovery
+
+Load Balancing
+
+ClusterIP, NodePort, LoadBalancer
+
+Real-world examples
+
+1️⃣ Why Do We Need Kubernetes Services?
+
+Before understanding Services, we must understand what problem they solve.
+
+👉 Problem Statement
+
+In Kubernetes:
+
+Applications run inside Pods
+
+Pods are ephemeral (temporary)
+
+When a Pod dies → Kubernetes creates a new Pod
+
+New Pod = New IP Address
+
+This causes a major problem.
+
+2️⃣ What Happens Without a Service?
+Example Scenario:
+
+You deployed an application with 3 replicas:
+
+Pod-1 → 172.16.3.4
+Pod-2 → 172.16.3.5
+Pod-3 → 172.16.3.6
 
 
+Now:
+
+You give these IPs to different users or teams.
+
+Suddenly Pod-1 crashes.
+
+Kubernetes creates a new Pod:
+
+New Pod → 172.16.3.8
+
+❌ Problem
+
+Users are still accessing 172.16.3.4, which no longer exists.
+
+So:
+
+App becomes unreachable
+
+Users complain
+
+DevOps team gets blamed 😄
+
+3️⃣ Why This Happens?
+
+Because:
+
+Pod IPs are dynamic
+
+Pods can be destroyed & recreated anytime
+
+IPs are NOT permanent
+
+So you cannot depend on Pod IPs in production.
+
+4️⃣ Solution → Kubernetes Service
+
+A Service is a stable abstraction layer that sits in front of Pods.
+
+A Service provides:
+
+Stable IP address
+
+Load balancing
+
+Service discovery
+
+External access (optional)
+
+5️⃣ What Exactly Is a Service?
+
+A Service is a Kubernetes object that:
+
+Groups Pods using labels
+
+Exposes them using a single stable endpoint
+
+Automatically forwards traffic to healthy Pods
+
+6️⃣ How Service Works Internally
+Step-by-step Flow:
+
+You create a Deployment
+
+Deployment creates Pods
+
+You create a Service
+
+Service selects Pods using labels
+
+Service maintains a list of active Pod IPs
+
+Traffic is load-balanced across Pods
+
+👉 Even if a Pod dies, the Service automatically updates the list.
+
+7️⃣ Labels & Selectors (Very Important)
+Pod YAML:
+metadata:
+  labels:
+    app: payment
+
+Service YAML:
+selector:
+  app: payment
+
+
+🔹 Service does NOT track IPs
+🔹 Service tracks labels
+
+When a Pod restarts:
+
+IP changes ❌
+
+Label remains same ✅
+
+So Service continues routing traffic correctly.
+
+8️⃣ Load Balancing Explained
+
+If 100 users send requests:
+
+Service distributes traffic across Pods
+
+Example: 
+
+Pod1 → 30 requests
+
+Pod2 → 35 requests
+
+Pod3 → 35 requests
+
+This ensures:
+
+High availability
+
+No overload
+
+Better performance
+
+9️⃣ Service Discovery (VERY IMPORTANT)
+
+Instead of remembering IPs, clients use:
+
+service-name.namespace.svc.cluster.local
+
+
+Example:
+
+payment.default.svc.cluster.local
+
+
+This DNS name:
+
+Always stays same
+
+Automatically maps to active pods
+
+✔ This is how Kubernetes solves service discovery
+
+10️⃣ Types of Kubernetes Services
+🔹 1. ClusterIP (Default)
+
+Accessible only inside the cluster
+
+Used for internal communication
+
+Not accessible from outside
+
+📌 Example:
+Backend service accessed by frontend inside cluster
+
+🔹 2. NodePort
+
+Exposes service on Node IP + Port
+
+Accessible from outside the cluster (limited)
+
+Example:
+
+http://<NodeIP>:30080
+
+
+Use case:
+
+Internal testing
+
+Dev environments
+
+🔹 3. LoadBalancer
+
+Exposes app to the internet
+
+Uses cloud provider load balancer (AWS, GCP, Azure)
+
+Example:
+
+http://34.120.10.21
+
+
+Best for:
+
+Production applications
+
+Public websites (like amazon.com)
+
+11️⃣ Real-World Example (Amazon)
+Scenario	Service Type
+Internal microservices	ClusterIP
+Admin dashboards	NodePort
+Public website (amazon.com)	LoadBalancer
+12️⃣ Summary Table
+Feature	Pod	Service
+Stable IP	❌	✅
+Load balancing	❌	✅
+Auto discovery	❌	✅
+External access	❌	✅
+Production ready	❌	✅
+13️⃣ Final Key Takeaways
+
+✔ Pods are ephemeral
+✔ Services provide stability
+✔ Labels & selectors are the backbone
+✔ Services enable:
+
+Load balancing
+
+Discovery
+
+External access
+✔ Kubernetes without Service = Broken architecture
+
+⭐ Interview One-Liner (Very Important)
+ “Kubernetes Service provides a stable network endpoint, load balancing, and service discovery for dynamic Pods whose IPs keep changing.”.
+
+lec : 46 Interview k8s question :
+==================================
+
+🔥 Kubernetes Interview – Complete Explanation (Simplified & Structured)
+1️⃣ What is the Difference Between Docker and Kubernetes?
+Docker
+
+Container runtime platform
+
+Used to build, run, and manage containers
+
+Works on single machine
+
+No auto-healing, no scaling, no self-management
+
+Kubernetes
+
+Container orchestration platform
+
+Manages multiple containers across multiple machines
+
+Provides:
+
+Auto-healing
+
+Auto-scaling
+
+Load balancing
+
+Rolling updates
+
+High availability
+
+🔑 Key Difference
+Docker	Kubernetes
+Runs containers	Manages containers
+Single host	Multi-node cluster
+No auto-healing	Auto-healing
+No scaling	Auto-scaling
+Manual management	Fully automated
+
+👉 Docker runs containers
+👉 Kubernetes manages containers
+
+2️⃣ Why Kubernetes is Needed?
+Problem with Docker Alone
+
+Containers are ephemeral (can die anytime)
+
+If a container crashes → application goes down
+
+No built-in:
+
+Load balancing
+
+Auto-scaling
+
+Failover
+
+Kubernetes Solves This By:
+
+Restarting failed containers
+
+Moving workloads to healthy nodes
+
+Managing traffic automatically
+
+Ensuring high availability
+
+3️⃣ Kubernetes Architecture (High-Level)
+
+Kubernetes has two main parts:
+
+1️⃣ Control Plane (Master Node)
+
+Responsible for decision-making
+
+Components:
+Component	Role
+API Server	Entry point to Kubernetes
+Scheduler	Decides where Pods should run
+Controller Manager	Ensures desired state (replicas, health)
+etcd	Key-value database (cluster state)
+Cloud Controller Manager	Interacts with cloud (AWS, GCP, Azure)
+2️⃣ Data Plane (Worker Nodes)
+
+Each worker node contains:
+
+Component	Purpose
+kubelet	Manages pods on the node
+kube-proxy	Networking & routing
+Container Runtime	Runs containers (Docker, containerd, CRI-O)
+4️⃣ What is a Pod?
+
+Smallest deployable unit in Kubernetes
+
+Can contain one or more containers
+
+Containers inside a pod:
+
+Share network
+
+Share storage
+
+Communicate via localhost
+
+Example:
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: app
+    image: nginx
+
+5️⃣ Difference: Container vs Pod
+Container	Pod
+Single running unit	Wrapper around container(s)
+No shared networking	Shared IP & storage
+Docker concept	Kubernetes concept
+6️⃣ What is a Namespace?
+
+A namespace is a logical isolation inside a Kubernetes cluster.
+
+Why Needed?
+
+Multiple teams use same cluster
+
+Separate environments (dev, test, prod)
+
+Resource isolation
+
+Example:
+kubectl create namespace dev
+kubectl create namespace prod
+
+
+Each namespace has:
+
+Its own pods
+
+Services
+
+Configs
+
+RBAC rules
+
+7️⃣ What is kube-proxy?
+Role:
+
+Handles network routing inside the cluster.
+
+What it does:
+
+Configures iptables
+
+Routes traffic from:
+
+Service → Pod
+
+NodePort → Pod
+
+Enables load balancing
+
+Example:
+
+If you access:
+
+<NodeIP>:30007
+
+
+kube-proxy routes traffic to correct Pod.
+
+8️⃣ Kubernetes Services (VERY IMPORTANT)
+Why Services?
+
+Because Pods die and get recreated → IP changes.
+
+Service provides:
+
+Stable IP
+
+Load balancing
+
+Service discovery
+
+Types of Services
+1️⃣ ClusterIP (Default)
+
+Internal access only
+
+Used for backend communication
+
+frontend → backend (inside cluster)
+
+2️⃣ NodePort
+
+Exposes app on NodeIP:Port
+
+Used for testing
+
+http://<NodeIP>:30080
+
+3️⃣ LoadBalancer
+
+Public access
+
+Cloud provider creates external IP
+
+Used in production
+
+9️⃣ kube-proxy Role (Interview Favorite)
+
+Maintains network rules
+
+Uses iptables/IPVS
+
+Routes traffic from Service → Pod
+
+Enables service discovery & load balancing
+
+🔟 Day-to-Day Responsibilities of a Kubernetes Engineer
+
+✔ Deploy applications
+✔ Monitor pods & nodes
+✔ Debug pod failures
+✔ Manage scaling
+✔ Configure services & ingress
+✔ Maintain cluster health
+✔ Troubleshoot networking issues
+✔ Upgrade cluster versions
+✔ Support developers
+
+🎯 One-Line Interview Summary
+
+Kubernetes is a container orchestration platform that automates deployment, scaling, networking, and management of containerized applications.
+
+lec : 47
+==================================
+
+Kubernetes services deep dive :
+ 
+  🚀 Kubernetes Services – Complete Practical Explanation (With Commands)
+
+This explanation covers:
+✅ Pods
+✅ Deployments
+✅ Services (ClusterIP, NodePort, LoadBalancer)
+✅ Labels & Selectors
+✅ Service Discovery
+✅ Load Balancing
+✅ Traffic Flow
+✅ Kubeshark (traffic visualization)
+
+1️⃣ Why Do We Need Kubernetes Services?
+Problem:
+
+Pods are ephemeral → IP changes when restarted
+
+Users cannot access Pod IPs directly
+
+No load balancing
+
+No stable network identity
+
+Solution:
+
+👉 Kubernetes Service
+
+A Service:
+
+Gives a stable IP & DNS
+
+Load balances traffic
+
+Discovers Pods automatically
+
+Exposes application (internally or externally)
+
+2️⃣ Setup: Running a Sample Application
+Step 1: Create Docker Image
+docker build -t python-sample-app:v1 .
+
+
+This image runs a Python (Django) app on port 8000.
+
+3️⃣ Create a Deployment
+deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-python-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sample-python-app
+  template:
+    metadata:
+      labels:
+        app: sample-python-app
+    spec:
+      containers:
+      - name: python-app
+        image: python-sample-app:v1
+        ports:
+        - containerPort: 8000
+
+Apply Deployment
+kubectl apply -f deployment.yaml
+
+Verify
+kubectl get deployments
+kubectl get pods -o wide
+
+
+👉 You will see 2 pods, each with different IPs
+
+4️⃣ Problem: Pods Have Dynamic IPs
+
+If a pod dies:
+
+Kubernetes recreates it
+
+IP changes
+
+App breaks if accessed directly
+
+💡 Solution → Kubernetes Service
+
+5️⃣ Create Service (NodePort)
+service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-app-service
+spec:
+  type: NodePort
+  selector:
+    app: sample-python-app
+  ports:
+    - port: 80
+      targetPort: 8000
+      nodePort: 30007
+
+Apply Service
+kubectl apply -f service.yaml
+
+Verify
+kubectl get svc
+
+
+Output:
+
+NAME               TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)
+python-app-service NodePort   10.96.10.2     <none>        80:30007/TCP
+
+6️⃣ Access Application
+From Node (Minikube)
+minikube ip
+
+
+Example:
+
+192.168.64.10
+
+
+Access in browser:
+
+http://192.168.64.10:30007/demo
+
+
+OR via terminal:
+
+curl http://192.168.64.10:30007/demo
+
+7️⃣ Service Discovery (VERY IMPORTANT)
+How Service Finds Pods?
+
+Service uses:
+
+Label Selector
+
+
+Example:
+
+selector:
+  app: sample-python-app
+
+
+Pods must have:
+
+labels:
+  app: sample-python-app
+
+
+If label ≠ selector → ❌ service breaks
+
+Test Failure Case
+
+Change label in service:
+
+selector:
+  app: wrong-name
+
+
+Now try:
+
+curl http://<NodeIP>:30007
+
+
+🚫 No response → Service cannot find pods.
+
+8️⃣ Load Balancing (Real Proof)
+
+Pods:
+
+Pod A → 10.244.0.5
+Pod B → 10.244.0.6
+
+
+Run:
+
+for i in {1..6}; do curl http://192.168.64.10:30007; done
+
+Result:
+
+Requests alternate between pods → Round-robin load balancing
+
+✔ Kubernetes Service handles this automatically.
+
+9️⃣ Internal Traffic Flow (Very Important)
+Client
+   ↓
+Node IP (NodePort)
+   ↓
+kube-proxy
+   ↓
+Service (Virtual IP)
+   ↓
+Pod (via label selector)
+
+🔍 10️⃣ Using Kubeshark (Traffic Visualization Tool)
+Install Kubeshark
+curl -s https://raw.githubusercontent.com/kubeshark/kubeshark/master/install.sh | bash
+
+Start Capturing
+kubeshark tap -A
+
+
+Open browser:
+
+http://localhost:8899
+
+What You See:
+
+HTTP traffic
+
+Source → Destination
+
+Request/Response
+
+Which pod handled which request
+
+Perfect for:
+
+Debugging
+
+Learning traffic flow
+
+Production debugging
+
+11️⃣ Service Types Summary
+Type	Use Case
+ClusterIP	Internal communication
+NodePort	External access (dev/testing)
+LoadBalancer	Production public access
+ExternalName	DNS-based routing
+12️⃣ Key Interview Summary (🔥 MUST REMEMBER)
+
+✔ Kubernetes Services provide:
+
+Load Balancing
+
+Service Discovery
+
+Stable Networking
+
+✔ Pods are ephemeral, Services are stable
+
+✔ Labels & Selectors bind Services → Pods
+
+✔ kube-proxy handles routing
+
+✔ NodePort exposes app on <NodeIP>:Port
+
+✔ LoadBalancer exposes app to the internet
+
+🧠 Final One-Line Summary
+
+Kubernetes Service acts as a stable networking layer that load-balances traffic, discovers pods dynamically, and exposes applications inside or outside the cluster.
+
+
+lec : 48 : Ingress 
+=====================
+
+🔹 Why Do We Need Ingress?
+
+Before understanding Ingress, you must understand the problem it solves.
+
+🔸 Problem 1: Kubernetes Service Limitations
+
+In Kubernetes, we expose applications using Service.
+
+Types of Services:
+Service Type	Purpose
+ClusterIP	Internal communication
+NodePort	Expose app using <NodeIP>:Port
+LoadBalancer	Exposes app using cloud load balancer
+❌ Problems with Services
+
+Limited Load Balancing
+
+Only round-robin
+
+No advanced routing (path-based, host-based)
+
+No sticky sessions
+
+No SSL termination
+
+Cost Issue
+
+Each LoadBalancer service creates a cloud load balancer
+
+Each load balancer = extra cost
+
+Large systems may have 100s of services
+
+No Enterprise Features
+
+No TLS termination
+
+No path-based routing
+
+No domain-based routing
+
+No authentication or security policies
+
+🔹 Real-World Problem Example
+Without Ingress:
+
+You need:
+
+Service A → LoadBalancer (IP1)
+
+Service B → LoadBalancer (IP2)
+
+Service C → LoadBalancer (IP3)
+
+💰 Expensive + Hard to Manage
+
+🔹 Solution: Kubernetes Ingress
+
+Ingress = Smart entry point to your cluster
+
+Ingress provides HTTP/HTTPS routing, load balancing, SSL termination, and domain-based routing using one external IP.
+
+🔹 What is Ingress?
+
+Ingress is a Kubernetes object that:
+
+Defines rules for routing traffic
+
+Works with an Ingress Controller
+
+Routes traffic to services based on:
+
+Host name
+
+URL path
+
+🔹 Ingress Architecture
+User
+  |
+  v
+[Ingress Controller]
+  |
+  |-- /app1 --> Service A --> Pods
+  |-- /app2 --> Service B --> Pods
+
+🔹 Important Concept: Ingress Controller
+
+Ingress does nothing alone.
+
+You must install an Ingress Controller such as:
+
+NGINX Ingress
+
+HAProxy
+
+Traefik
+
+AWS ALB Ingress
+
+📌 Ingress Controller = Actual Load Balancer
+
+🔹 Kubernetes Components Involved
+Component	Role
+Ingress	Rules (YAML)
+Ingress Controller	Implements rules
+Service	Connects to Pods
+Pod	Runs the application
+🔹 Step-by-Step Practical Demo
+STEP 1️⃣ Create Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo
+  template:
+    metadata:
+      labels:
+        app: demo
+    spec:
+      containers:
+      - name: demo
+        image: nginx
+        ports:
+        - containerPort: 80
+
+
+Apply:
+
+kubectl apply -f deployment.yaml
+
+STEP 2️⃣ Create Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-service
+spec:
+  type: NodePort
+  selector:
+    app: demo
+  ports:
+    - port: 80
+      targetPort: 80
+
+
+Apply:
+
+kubectl apply -f service.yaml
+
+
+Test:
+
+kubectl get svc
+
+STEP 3️⃣ Install Ingress Controller (Minikube)
+minikube addons enable ingress
+
+
+Verify:
+
+kubectl get pods -n ingress-nginx
+
+STEP 4️⃣ Create Ingress Resource
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+spec:
+  rules:
+  - host: demo.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: demo-service
+            port:
+              number: 80
+
+
+Apply:
+
+kubectl apply -f ingress.yaml
+
+STEP 5️⃣ Update Host File (Local Only)
+
+Edit hosts file:
+
+Linux / Mac
+sudo nano /etc/hosts
+
+Windows
+C:\Windows\System32\drivers\etc\hosts
+
+
+Add:
+
+<minikube-ip>   demo.local
+
+
+Get Minikube IP:
+
+minikube ip
+
+STEP 6️⃣ Test Ingress
+curl http://demo.local
+
+
+Or open browser:
+
+http://demo.local
+
+
+✅ App loads successfully!
+
+🔹 What Happens Internally?
+
+Browser → demo.local
+
+DNS resolves to Minikube IP
+
+Traffic reaches Ingress Controller
+
+Ingress checks rules
+
+Routes to correct Service
+
+Service forwards to Pod
+
+🔹 Summary Table
+Feature	Service	Ingress
+Load balancing	Yes (basic)	Advanced
+Path-based routing	❌	✅
+Host-based routing	❌	✅
+SSL/TLS	❌	✅
+Cost efficient	❌	✅
+Multiple apps	❌	✅
+🔹 Interview One-Liner
+
+Ingress provides HTTP/HTTPS routing, SSL termination, and advanced traffic management for Kubernetes using a single entry point.
+
+🔥 Final Tip (Important for Interviews)
+
+👉 Ingress = Rule
+👉 Ingress Controller = Engine
+👉 Service = Traffic distributor
+👉 Pod = Application
+
+
+lec : 49 : Kubernetes service , Ingress with TLS 
+==========================================
+
+🔥 Kubernetes Ingress – Complete Explanation (From Zero to Advanced)
+1️⃣ Why Do We Need Ingress?
+
+Before Ingress, we must understand Services in Kubernetes.
+
+2️⃣ Kubernetes Services (Quick Recap)
+
+A Service exposes a set of Pods.
+
+Types of Services
+Service Type	Description
+ClusterIP	Internal-only access (default)
+NodePort	Exposes service on <NodeIP>:Port
+LoadBalancer	Creates a cloud load balancer
+❌ Problems with Services
+1️⃣ ClusterIP
+
+Accessible only inside the cluster
+
+Cannot be accessed from the internet
+
+2️⃣ NodePort
+
+Exposes service on a random high port (30000–32767)
+
+Security risk (opens firewall ports)
+
+Hard to manage
+
+No routing logic (only IP:PORT)
+
+3️⃣ LoadBalancer
+
+Creates one external IP per service
+
+Very expensive in cloud (AWS/GCP/Azure)
+
+Not scalable for large systems (100+ services)
+
+🚨 Problem Summary
+Issue	Explanation
+Too many IPs	Each service gets one
+No path-based routing	/app1, /app2 not possible
+No SSL control	Hard to manage TLS
+Expensive	Cloud load balancers cost money
+
+👉 This is why Kubernetes introduced Ingress
+
+3️⃣ What is Ingress?
+
+Ingress is a Layer 7 (HTTP/HTTPS) router for Kubernetes.
+
+It:
+
+Routes traffic using hostnames & paths
+
+Supports TLS / SSL
+
+Works using one external IP
+
+Is cost efficient
+
+Simple Definition
+
+Ingress = Rules for routing external traffic to Kubernetes services
+
+4️⃣ Ingress Architecture
+Client
+   |
+   v
+[Ingress Controller]
+   |
+   |----> Service A (Pod A)
+   |
+   |----> Service B (Pod B)
+
+5️⃣ Important Concept: Ingress Controller
+
+🚨 Ingress does NOTHING without an Ingress Controller
+
+Common Ingress Controllers:
+
+NGINX Ingress Controller
+
+HAProxy
+
+Traefik
+
+AWS ALB Ingress Controller
+
+What it does:
+
+Watches Ingress resources
+
+Updates its internal configuration
+
+Routes traffic accordingly
+
+6️⃣ How Ingress Works (Flow)
+
+User hits example.com
+
+DNS points to Ingress Controller IP
+
+Ingress Controller checks rules
+
+Routes traffic to correct Service
+
+Service forwards to Pod
+
+7️⃣ Basic Ingress Example
+Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app1
+  template:
+    metadata:
+      labels:
+        app: app1
+    spec:
+      containers:
+      - name: app
+        image: nginx
+        ports:
+        - containerPort: 80
+
+Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: app1-service
+spec:
+  selector:
+    app: app1
+  ports:
+    - port: 80
+      targetPort: 80
+
+Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+spec:
+  rules:
+  - host: myapp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app1-service
+            port:
+              number: 80
+
+Apply:
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl apply -f ingress.yaml
+
+8️⃣ Host-Based Routing
+app1.example.com → Service A
+app2.example.com → Service B
+
+
+Ingress handles this using host: rules.
+
+9️⃣ Path-Based Routing
+example.com/app1 → Service A
+example.com/app2 → Service B
+
+paths:
+- path: /app1
+  pathType: Prefix
+  backend:
+    service:
+      name: app1
+      port:
+        number: 80
+
+🔐 TLS / HTTPS in Ingress
+Step 1: Create TLS Secret
+kubectl create secret tls my-tls \
+--cert=cert.pem \
+--key=key.pem
+
+Step 2: Use in Ingress
+tls:
+- hosts:
+  - myapp.com
+  secretName: my-tls
+
+10️⃣ SSL Modes Explained
+Mode	Description
+SSL Passthrough	Encrypted end-to-end (Ingress can’t inspect traffic)
+SSL Termination	Decrypts at Ingress (fast but less secure)
+SSL Re-encryption	Decrypt + re-encrypt (most secure)
+11️⃣ Why Ingress Over LoadBalancer?
+Feature	LoadBalancer	Ingress
+Cost	High	Low
+Routing	❌	✅
+TLS	Limited	Full
+Multiple apps	❌	✅
+One IP	❌	✅
+12️⃣ Ingress Class (Important)
+
+Used when multiple ingress controllers exist.
+
+spec:
+  ingressClassName: nginx
+
+
+This tells Kubernetes:
+
+“This Ingress belongs to the NGINX controller.”
+
+13️⃣ Real World Use Case
+
+E-commerce site
+
+shop.example.com     → frontend
+api.shop.com         → backend
+admin.shop.com       → admin panel
+
+
+All handled by ONE IP using Ingress.
+
+14️⃣ Summary
+Concept	Meaning
+Ingress	L7 router
+Controller	Actual engine
+Service	Internal routing
+Pod	Application
+TLS	HTTPS security
+Ingress Class	Controller selector
+⭐ Interview One-Liner
+
+Ingress is a Kubernetes API object that manages external access to services using HTTP/HTTPS routing rules, typically implemented by an Ingress Controller like NGINX.
+
+
+lec : 50 , Introduction to k8s RBAC 
+===================================
+
+1️⃣ What is Kubernetes RBAC?
+
+RBAC = Role-Based Access Control
+
+RBAC defines:
+
+Who can access the cluster
+
+What they can do
+
+Where they can do it (namespace / cluster)
+
+RBAC is one of the most important security concepts in Kubernetes.
+
+2️⃣ Why RBAC Is Needed
+
+In real organizations:
+
+Many developers
+
+Many testers
+
+Many admins
+
+Multiple applications
+
+❌ You cannot give everyone full access
+❌ You cannot allow developers to delete system components
+❌ You must restrict access
+
+👉 RBAC solves this problem.
+
+3️⃣ Kubernetes Security Model (Big Picture)
+
+Kubernetes security is based on 3 pillars:
+
+Component	Purpose
+Authentication	Who are you?
+Authorization (RBAC)	What can you do?
+Admission Control	Should this action be allowed?
+
+This topic focuses on Authorization (RBAC).
+
+4️⃣ Two Types of Identities in Kubernetes
+🔹 1. Users (Humans)
+
+DevOps engineers
+
+Developers
+
+QA engineers
+
+Admins
+
+❗ Kubernetes does NOT create users
+Instead, it delegates authentication to:
+
+IAM (AWS)
+
+Azure AD
+
+LDAP
+
+Keycloak
+
+Okta
+
+OIDC providers
+
+🔹 2. Service Accounts (For Applications)
+
+Used by:
+
+Pods
+
+Controllers
+
+Applications running inside the cluster
+
+Every pod runs as a service account.
+
+5️⃣ Important Concept: Kubernetes Does NOT Manage Users
+
+Kubernetes does NOT have:
+
+kubectl create user
+
+
+Instead:
+
+Users are managed outside Kubernetes
+
+Kubernetes trusts an Identity Provider (IdP)
+
+Examples:
+Platform	Identity Provider
+EKS	AWS IAM
+AKS	Azure AD
+OpenShift	RedHat SSO / Keycloak
+On-prem	LDAP
+6️⃣ Authentication Flow (Real Life)
+User → Identity Provider → Kubernetes API Server
+
+
+Example:
+
+User → Login with GitHub → Token → Kubernetes API
+
+7️⃣ Service Accounts (VERY IMPORTANT)
+
+Service accounts are for applications, not humans.
+
+Example:
+
+Pod wants to:
+
+Read ConfigMap
+
+Read Secrets
+
+Access Kubernetes API
+
+➡️ It uses a ServiceAccount
+
+Default Service Account
+
+Every namespace has:
+
+default serviceaccount
+
+
+If you create a pod without specifying a service account → Kubernetes attaches the default one.
+
+Create Service Account
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: my-app-sa
+
+
+Apply:
+
+kubectl apply -f sa.yaml
+
+8️⃣ RBAC Building Blocks
+
+There are 3 main objects:
+
+1️⃣ Role / ClusterRole
+
+Defines WHAT actions are allowed
+
+2️⃣ RoleBinding / ClusterRoleBinding
+
+Defines WHO gets those permissions
+
+3️⃣ Subject
+
+The user, group, or service account
+
+9️⃣ Role vs ClusterRole
+Feature	 Role	                                ClusterRole
+Scope  	Namespace	                             Entire cluster
+Access	Limited                                   Global
+Example	Pods in dev namespace	                    Nodes, PVs
+
+10️⃣ Role Example (Namespace Scoped)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: dev
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+
+
+This allows:
+✅ Read-only access to pods
+❌ Cannot delete
+❌ Cannot access other namespaces
+
+11️⃣ RoleBinding (Attach Role to User)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods-binding
+  namespace: dev
+subjects:
+- kind: User
+  name: abhishek
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io
+
+
+➡️ This binds user “abhishek” to pod-reader role
+
+12️⃣ ClusterRole Example
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: node-reader
+rules:
+- apiGroups: [""]
+  resources: ["nodes"]
+  verbs: ["get", "list"]
+
+
+Used when access is required across all namespaces.
+
+13️⃣ ClusterRoleBinding Example
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: node-reader-binding
+subjects:
+- kind: User
+  name: devops-user
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: node-reader
+  apiGroup: rbac.authorization.k8s.io
+
+14️⃣ How Kubernetes Decides Access
+
+When a request comes:
+
+User authenticates (via IAM / Keycloak / cert)
+
+Kubernetes checks:
+
+Which roles are bound to this user?
+
+Does any role allow this action?
+
+If YES → Access granted
+
+If NO → Forbidden (403)
+
+15️⃣ Real-Life Example (Simple)
+Scenario:
+
+Developer should:
+
+Read pods
+
+Read logs
+
+But NOT:
+
+Delete pods
+
+Modify deployments
+
+Solution:
+
+Create a Role with read permissions
+
+Bind it using RoleBinding
+
+16️⃣ OpenShift RBAC (What You Saw in Demo)
+
+In OpenShift:
+
+You log in using RedHat SSO
+
+You get a project (namespace)
+
+You can:
+
+Create pods
+
+Deploy apps
+
+But cannot:
+
+Access other namespaces
+
+Change cluster-wide settings
+
+This is RBAC in action.
+
+17️⃣ Summary (Interview-Ready)
+Topic	Summary
+RBAC	Controls who can do what
+Users	Managed externally
+Service Accounts	Used by pods
+Role	Defines permissions
+RoleBinding	Assigns permissions
+ClusterRole	Cluster-wide permissions
+Security	Prevents unauthorized access
+⭐ One-Line Interview Answer
+
+RBAC in Kubernetes controls access to cluster resources by defining who can perform what actions, using roles and role bindings.
+ 
+ lec : 52 k8s custom resources
+ =================================
+
+ 🔥 Kubernetes Custom Resource, CRD & Controller — Complete Explanation
+📌 1. Why Do We Need Custom Resources?
+
+Kubernetes comes with built-in resources like:
+
+Pod
+
+Deployment
+
+Service
+
+ConfigMap
+
+Secret
+
+But real-world systems need more.
+
+❓ Problem
+
+Kubernetes cannot natively understand:
+
+Service Mesh (Istio)
+
+GitOps (ArgoCD)
+
+Security policies
+
+API gateways
+
+Workflow engines
+
+So Kubernetes allows us to extend its API.
+
+👉 This is done using Custom Resource Definitions (CRDs).
+
+🔥 2. Core Concept Overview
+Term	Meaning
+CRD	Defines a new type of Kubernetes resource
+CR	An instance of that resource
+Controller	Watches CRs and performs actions
+Simple Analogy:
+Kubernetes Concept	Real-Life Example
+CRD	Blueprint
+CR	House built using blueprint
+Controller	Engineer managing the house
+🧠 3. Kubernetes Native Example (Before CRDs)
+Example: Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deploy
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+
+✔ Kubernetes already knows what Deployment is
+✔ Controller exists → Deployment Controller
+✔ Validation is built-in
+
+🚀 4. Why CRD Is Needed?
+
+Suppose you want Kubernetes to understand:
+
+kind: VirtualService
+
+
+Kubernetes will say:
+
+❌ "unknown kind VirtualService"
+
+Unless you teach Kubernetes what VirtualService is.
+
+That teaching is done using a CRD.
+
+🧱 5. Custom Resource Definition (CRD)
+What is CRD?
+
+A CRD extends Kubernetes API by defining:
+
+A new resource type
+
+Its schema (fields, types)
+
+Validation rules
+
+Example: CRD for VirtualService
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: virtualservices.networking.istio.io
+spec:
+  group: networking.istio.io
+  names:
+    kind: VirtualService
+    plural: virtualservices
+    singular: virtualservice
+  scope: Namespaced
+  versions:
+    - name: v1alpha3
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                hosts:
+                  type: array
+                  items:
+                    type: string
+                http:
+                  type: array
+                  items:
+                    type: object
+
+
+📌 After applying this:
+
+kubectl apply -f crd.yaml
+
+
+Kubernetes now understands:
+
+kubectl get virtualservices
+
+🔥 6. Custom Resource (CR)
+
+Once CRD is installed, users can create Custom Resources.
+
+Example: VirtualService
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: my-service
+spec:
+  hosts:
+    - myapp.example.com
+  http:
+    - route:
+        - destination:
+            host: myapp
+
+
+✅ Kubernetes validates this using the CRD
+❌ But nothing happens yet
+
+Why?
+
+⚙️ 7. Why Custom Controller Is Required
+
+A CRD only defines structure, it does NOT perform any action.
+
+To make something happen, we need a Controller.
+
+🔁 8. Custom Controller – The Brain
+
+A Custom Controller:
+
+Watches CRs
+
+Reacts to create/update/delete
+
+Performs actions
+
+Example Flow:
+
+User creates VirtualService
+
+Controller detects it
+
+Controller configures Envoy / Istio proxy
+
+Traffic routing starts working
+
+🧠 9. Controller Architecture (High Level)
+Kubernetes API Server
+        |
+        v
+  Watcher (client-go)
+        |
+     Work Queue
+        |
+   Reconcile Loop
+        |
+  External Action
+
+🔧 10. Controller Written Using client-go (Golang)
+
+Kubernetes controllers are usually written using:
+
+client-go
+
+controller-runtime
+
+operator-sdk
+
+Example (Pseudo Code)
+for {
+    event := watch.VirtualService()
+    reconcile(event)
+}
+
+What Reconcile Does:
+
+Reads current state
+
+Compares desired state
+
+Makes cluster match desired state
+
+🧩 11. Real-World Flow (Step-by-Step)
+Step 1: DevOps installs CRD
+kubectl apply -f istio-crds.yaml
+
+Step 2: DevOps installs Controller
+helm install istio istio/istiod
+
+Step 3: Developer creates Custom Resource
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: my-service
+spec:
+  hosts:
+  - myapp.com
+
+Step 4: Controller Watches
+
+Controller sees new resource and applies rules.
+
+🔍 12. CRD vs CR vs Controller (Interview Table)
+
+| Feature    | CRD                | CR               | Controller     |
+| ---------- | ------------------ | ---------------- | -------------- |
+| Purpose    | Define schema      | Actual config    | Executes logic |
+| Created by | DevOps             | User             | Platform       |
+| Stored in  | etcd               | etcd             | Runs as Pod    |
+| Example    | VirtualService CRD | MyVirtualService | Istio Pilot    |
+
+🚀 13. Why Kubernetes Uses This Model?
+
+✔ Extensible
+✔ Pluggable
+✔ Cloud-agnostic
+✔ Supports 3rd-party tools
+✔ Clean separation of responsibilities
+
+🧠 14. Real World Examples
+
+| Tool         | CRD            | Controller              |
+| ------------ | -------------- | ----------------------- |
+| Istio        | VirtualService | Istiod                  |
+| ArgoCD       | Application    | Argo Controller         |
+| Prometheus   | ServiceMonitor | Prometheus Operator     |
+| Cert-Manager | Certificate    | Cert Manager Controller |
+
+
+🔚 Final Summary (Interview Gold)
+
+Kubernetes extends its functionality using Custom Resource Definitions (CRDs).
+A CRD defines a new API, a Custom Resource is an instance of that API, and a Controller watches these resources and performs actions.
+This architecture enables tools like Istio, ArgoCD, and Prometheus to integrate deeply into Kubernetes.
+
+lec : 52 , config map and secrets
+==========================================
+
+🔥 Kubernetes ConfigMap & Secret – Complete Explanation (Beginner to Advanced)
+🧠 1. Why Do We Need ConfigMap and Secret?
+
+Let’s start from the real-world problem.
+
+🧩 Problem Statement
+
+An application (backend service) needs:
+
+Database host
+
+Database port
+
+Database username
+
+Database password
+
+These values change often and should not be hardcoded in application code.
+
+❌ Hardcoding causes:
+
+Rebuild required for every change
+
+Security risk
+
+No flexibility across environments (dev, QA, prod)
+
+✅ Solution in Kubernetes
+
+Kubernetes provides two resources:
+
+Resource	Used For
+ConfigMap	Non-sensitive configuration data
+Secret	Sensitive data (passwords, tokens, keys)
+🟦 PART 1: CONFIG MAP
+🔹 What is a ConfigMap?
+
+A ConfigMap is a Kubernetes object used to store non-sensitive configuration data such as:
+
+DB_HOST
+
+DB_PORT
+
+ENVIRONMENT
+
+API_URL
+
+These values can be injected into Pods as:
+
+Environment variables
+
+Files (mounted volumes)
+
+🔹 Why ConfigMap Exists?
+
+Without ConfigMap:
+
+You must hardcode values in Docker image
+
+Changing values = rebuild + redeploy
+
+With ConfigMap:
+
+Change config without rebuilding image
+
+Externalize configuration
+
+Follow 12-factor app principles
+
+🔹 How ConfigMap Works (Flow)
+ConfigMap
+   ↓
+Stored in etcd
+   ↓
+Injected into Pod
+   ↓
+Application reads value
+
+🧱 Creating a ConfigMap (YAML)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  DB_PORT: "3306"
+  DB_HOST: "mysql-service"
+
+
+Apply it:
+
+kubectl apply -f configmap.yaml
+
+🔹 Using ConfigMap as Environment Variables
+env:
+  - name: DB_PORT
+    valueFrom:
+      configMapKeyRef:
+        name: app-config
+        key: DB_PORT
+
+
+📌 Result inside container:
+
+echo $DB_PORT
+3306
+
+🔹 Using ConfigMap as a Volume (Recommended for dynamic updates)
+volumes:
+  - name: config-volume
+    configMap:
+      name: app-config
+
+volumeMounts:
+  - name: config-volume
+    mountPath: /opt/config
+
+
+📁 Inside Pod:
+
+/opt/config/DB_PORT
+
+
+✔ When ConfigMap updates → file updates automatically
+❌ Container restart NOT required
+
+🔥 Why Environment Variable Method Is Limited
+
+Environment variables are read only at container startup
+
+If ConfigMap changes → pod must restart
+
+Not suitable for frequently changing configs
+
+✔ Volume mount method solves this problem
+
+🔐 PART 2: Kubernetes Secret
+🔹 Why Secrets Exist?
+
+ConfigMap stores data in plain text
+→ dangerous for passwords & tokens
+
+Secrets are used for:
+
+Database passwords
+
+API keys
+
+TLS certificates
+
+Tokens
+
+🔐 What Makes Secrets Different?
+| Feature         | ConfigMap          | Secret            |
+| --------------- | ------------------ | ----------------- |
+| Purpose         | Non-sensitive data | Sensitive data    |
+| Storage         | Plain text         | Base64 encoded    |
+| Encryption      | No                 | Yes (at rest)     |
+| RBAC protection | Basic              | Strongly enforced |
+
+🔹 Creating a Secret (CLI)
+kubectl create secret generic db-secret \
+  --from-literal=DB_PASSWORD=admin123
+
+
+Check:
+
+kubectl describe secret db-secret
+
+
+You’ll see:
+
+DB_PASSWORD: 8 bytes
+
+
+(Not readable directly)
+
+🔹 Secret Internals (Important Interview Point)
+
+Secrets are:
+
+Base64 encoded
+
+Stored in etcd
+
+Encrypted at rest (if encryption enabled)
+
+To decode:
+
+echo "YWJjMTIz" | base64 --decode
+
+🔹 Using Secret as Environment Variable
+env:
+  - name: DB_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: db-secret
+        key: DB_PASSWORD
+
+🔹 Using Secret as Volume
+volumes:
+  - name: secret-volume
+    secret:
+      secretName: db-secret
+
+volumeMounts:
+  - name: secret-volume
+    mountPath: /etc/secret
+
+
+Inside pod:
+
+/etc/secret/DB_PASSWORD
+
+🔐 Why Secrets Are Safer than ConfigMaps?
+| Feature         | ConfigMap  | Secret      |
+| --------------- | ---------- | ----------- |
+| Stored in etcd  | Plain text | Encrypted   |
+| RBAC Protection | Weak       | Strong      |
+| Access Control  | Limited    | Strict      |
+| Best for        | Config     | Credentials |
+
+🧠 Important Interview Points
+❓ Why not store passwords in ConfigMap?
+
+Because:
+
+Stored in plain text
+
+Anyone with cluster access can read
+
+Security risk
+
+❓ How does Kubernetes protect secrets?
+
+Encryption at rest
+
+RBAC access control
+
+Optional external KMS (Vault, AWS KMS)
+
+❓ What happens if ConfigMap changes?
+
+Volume-based → auto updated
+
+Env-based → requires pod restart
+
+🧩 Summary Table
+| Feature     | ConfigMap          | Secret         |
+| ----------- | ------------------ | -------------- |
+| Stores      | Non-sensitive data | Sensitive data |
+| Encryption  | ❌ No               | ✅ Yes          |
+| Mounted as  | File / Env         | File / Env     |
+| Auto update | Volume only        | Volume only    |
+| Example     | DB_PORT            | DB_PASSWORD    |
+
+🎯 Final Interview Answer (Short)
+
+ConfigMaps are used to store non-sensitive configuration data such as ports and URLs, while Secrets are used to store sensitive data like passwords and tokens. Both can be injected into pods as environment variables or mounted as volumes. Secrets are encrypted at rest and protected using RBAC, making them secure compared to ConfigMaps.
 
